@@ -27,3 +27,9 @@ ready for X-Plane animation when this becomes the visual OBJ8 (needs the XPlane2
 - Main gear bow at 90 mm aft of the firewall, wheel centres ±170 mm + 22 mm, 95 mm wheels, ground 240 mm below the pod bottom. Estimates.
 - Engine geometry is a simplified DLE35 (upright cylinder, twin vertical mufflers), thrust line 60 mm above the pod bottom.
 - Airfoil is Clark Y scaled to 14 % with a flat bottom.
+
+## Checking drawing
+
+`docs/antons35-3view.pdf` is a dimensioned 3-view (side 1:7.5, top and front 1:10 on A3, details 1:5) with every dimension numbered
+and listed for markup. It is drawn from the same numbers as the model (`tools/uav_dims.py`). Regenerate with
+`python tools/make_drawings.py` (needs matplotlib).

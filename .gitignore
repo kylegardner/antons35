@@ -3,3 +3,5 @@
 Real Photos/
 work/
 build/
+*.blend1
+__pycache__/
