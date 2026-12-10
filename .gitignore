@@ -1,0 +1,4 @@
+.DS_Store
+# Raw photos (~1 GB) kept out of git; use Git LFS if they need versioning
+Real Photos/
+work/thumbs/
