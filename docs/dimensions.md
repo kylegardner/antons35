@@ -12,7 +12,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Fuel | 3 L tank, the only payload. Petrol/oil mix at ~0.74 kg/L is ~2.2 kg |
 | Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
 | Fuel tank position | On the CG (confirmed by Kyle), so CG does not shift as fuel burns |
-| CG (Kyle) | ~350 mm aft of the firewall, so **~205 mm aft of the wing LE (~60 % of the 340 mm chord)**. See stability check |
+| CG (Kyle, corrected) | **~300 mm aft of the firewall**, so ~155 mm aft of the wing LE (≈ 38 % of the 410 mm MAC with flaps/ailerons, ≈ 46 % of the bare 340 mm chord). See stability check |
 | Wingspan | 3.80 m |
 
 ## Wing (high wing on top of the pod, constant chord)
@@ -22,9 +22,9 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Max thickness | ~4.8 cm (t/c ≈ 14 %) | 1254, 1268 |
 | Airfoil | Flat-bottomed (Clark Y-like), rounded LE | 1254, 1267, 1268 |
 | Spar tube | ~11–13 cm aft of LE (~35 % chord) | 1267 |
-| Wing area (derived) | ≈ 1.29 m² | 3.8 × 0.34 |
-| Aspect ratio (derived) | ≈ 11.2 | |
-| Wing loading at MTOW | ≈ 10.8 kg/m² | |
+| Wing area (derived) | ≈ 1.29 m² bare wing; ≈ 1.54 m² including the 100 mm flaps/ailerons | 3.8 × 0.34 + surfaces |
+| Aspect ratio (derived) | ≈ 11.2 bare; ≈ 9.4 with surfaces | |
+| Wing loading at MTOW | ≈ 10.8 kg/m² bare; ≈ 9.1 kg/m² with surfaces | |
 | Panels | Centre section plus outer panels with taped joints | 1147–1161, 1245, 1248 |
 | Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up (see below) | Kyle; 1200–1202, 1231–1233 |
 | LE position | ~14.5 cm aft of the pod front face (firewall) | 1305 |
@@ -77,12 +77,15 @@ Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm r
 | Configuration | **Taildragger with a tail skid** (no tail wheel, confirmed by Kyle). Skid position assumed at the tail, under the stab |
 
 ## Stability check (rough)
-- Horizontal tail volume Vh = 0.19 × 1.43 / (1.29 × 0.34) ≈ **0.62**. Vertical tail volume Vv ≈ 0.029. Both are normal.
-- Estimated neutral point ≈ 0.43–0.48 c ≈ **145–165 mm aft of the wing LE (≈ 290–310 mm from the firewall)**.
-- A normal CG (25–33 % c) is 85–110 mm aft of the LE, **≈ 230–255 mm from the firewall**.
-- **A CG at 350 mm from the firewall would be behind the neutral point (unstable).** Check: (a) was it measured from the firewall or from the prop/spinner? (b) Do the 100 mm flaps and ailerons extend the 340 mm chord (making ~440 mm)? Even then the CG is ~47 % c, still aft.
+Treating the 100 mm flaps/ailerons as extending the chord to 440 mm from 200 to 1420 mm:
+- Wing area ≈ 1.54 m², MAC ≈ 410 mm (LE straight, so the MAC LE is the wing LE), AR ≈ 9.4.
+- Horizontal tail volume Vh = 0.19 × 1.43 / (1.54 × 0.41) ≈ **0.43**. Vertical tail volume Vv ≈ 0.025.
+- Estimated neutral point ≈ 0.36–0.40 MAC ≈ **150–165 mm aft of the wing LE ≈ 295–310 mm from the firewall** (pod effect included roughly).
+- **The CG at 300 mm is at or very near the neutral point, so the static margin is about 0 ± 5 %.** That is marginal.
+- The biggest uncertainty is the wing LE position (photo estimate 145 mm ± ~30 mm from the firewall). A tape measurement would firm this up.
+- For a ~10 % static margin, the CG would be ~255–270 mm from the firewall. If the aircraft has already flown well at 300 mm, trust that over this estimate.
 
 ## Still needed from Anton
-1. CG reference point (firewall or prop?) and the wing LE position from the same reference.
-2. Whether the 100 mm control surfaces add to the 340 mm chord.
+1. Wing LE distance from the firewall (tape), to pin down the static margin.
+2. Does the aileron stop at the wingtip kink (~1390 mm) or run to 1420 mm?
 3. Main wheel diameter (using ~95 mm from photos until measured).
