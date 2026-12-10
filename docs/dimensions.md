@@ -8,9 +8,9 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 |---|---|
 | Engine | DLE35 (35 cc single-cylinder petrol, twin canister mufflers) |
 | Propeller | SAIL 18x10 wood, 2-blade (label in IMG_1308) |
-| MTOW | 14 kg |
+| MTOW | **15 kg** (Kyle, for the model; airframe was quoted at 14 kg) |
 | Fuel | 3 L tank, the only payload. Petrol/oil mix at ~0.74 kg/L is ~2.2 kg |
-| Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
+| Empty weight (derived) | **~12.8 kg** (15 kg MTOW minus full fuel) |
 | Fuel tank position | On the CG (confirmed by Kyle), so CG does not shift as fuel burns |
 | CG (Kyle, corrected) | **~300 mm aft of the firewall**, so ~145 mm aft of the wing LE (≈ 35 % of the 410 mm MAC with flaps/ailerons, ≈ 43 % of the bare 340 mm chord). See stability check |
 | Wingspan | **3.84 m tip to tip** (Kyle) |
@@ -24,7 +24,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Spar tube | ~11–13 cm aft of LE (~35 % chord) | 1267 |
 | Wing area (derived) | ≈ 1.29 m² bare wing; ≈ 1.54 m² including the 100 mm flaps/ailerons | 3.8 × 0.34 + surfaces |
 | Aspect ratio (derived) | ≈ 11.2 bare; ≈ 9.4 with surfaces | |
-| Wing loading at MTOW | ≈ 10.8 kg/m² bare; ≈ 9.1 kg/m² with surfaces | |
+| Wing loading at MTOW (15 kg) | ≈ 11.6 kg/m² bare; ≈ 9.7 kg/m² with surfaces | |
 | Panels | Centre section plus outer panels with taped joints | 1147–1161, 1245, 1248 |
 | Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up (see below) | Kyle; 1200–1202, 1231–1233 |
 | LE position | **155 mm aft of the firewall** (rule from the LE to the firewall, confirmed by Kyle) | 1305 |

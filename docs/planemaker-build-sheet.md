@@ -10,8 +10,8 @@ Units are metric. **ESTIMATE** marks values not measured.
 ## Standard > Weight & Balance
 | Field | Value |
 |---|---|
-| Empty weight | 11.8 kg |
-| Max weight (MTOW) | 14.0 kg |
+| Empty weight | 12.8 kg |
+| Max weight (MTOW) | 15.0 kg |
 | Fuel capacity | 2.2 kg (3 L petrol/oil, ~0.74 kg/L) |
 | Fuel tank position | Z = 0.300 m, Y = 0.11 m (on the CG) |
 | CG (empty and full, since the tank is on the CG) | Z = 0.300 m, Y ≈ 0.11 m **ESTIMATE** |
@@ -20,7 +20,7 @@ Units are metric. **ESTIMATE** marks values not measured.
 ## Standard > Viewpoint / speeds
 | Field | Value |
 |---|---|
-| Vso / Vs (est. stall at MTOW, CLmax 1.4) | ~20 kt **ESTIMATE** |
+| Vso / Vs (est. stall at MTOW, CLmax 1.4) | ~21 kt **ESTIMATE** |
 | Vne | 60 kt **ESTIMATE** |
 | Pilot viewpoint | Z = 0.10, Y = 0.25 (nose camera) |
 
