@@ -13,7 +13,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
 | Fuel tank position | On the CG (confirmed by Kyle), so CG does not shift as fuel burns |
 | CG (Kyle, corrected) | **~300 mm aft of the firewall**, so ~145 mm aft of the wing LE (≈ 35 % of the 410 mm MAC with flaps/ailerons, ≈ 43 % of the bare 340 mm chord). See stability check |
-| Wingspan | 3.80 m quoted. **Kyle says the wing is longer than first quoted; true span TBC** |
+| Wingspan | **3.84 m tip to tip** (Kyle) |
 
 ## Wing (high wing on top of the pod, constant chord)
 | Item | Value | Source photos |
@@ -32,7 +32,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Flaps (each side) | 200–800 mm from centreline, 100 mm chord | Kyle |
 | Ailerons (each side) | 810–1420 mm from centreline, 100 mm chord | Kyle |
 | Flap/aileron build | 4 mm flat carbon sandwich (3 mm foam core), hinged to the rear of the wing TE | Kyle |
-| Wingtip panels | Kink at **≥1420 mm** from centreline (the ailerons end at 1420 mm and stop at the kink, per Kyle). Dihedral **13.5°**. Tip panel length **TBC**: ~480 mm if the 3.8 m span holds | Kyle, 6357, 6359 |
+| Wingtip panels | Kink at **≥1420 mm** from centreline (the ailerons end at 1420 mm and stop at the kink, per Kyle). Dihedral **13.5°**. Tip panel ≈ 500 mm projected (≈ 514 mm along the panel) to give the 3.84 m span | Kyle, 6357, 6359 |
 
 ## Fuselage pod (box section, aramid/carbon)
 | Item | Value | Source photos |
@@ -85,5 +85,4 @@ Treating the 100 mm flaps/ailerons as extending the chord to 440 mm from 200 to 
 - For a ~10 % static margin, the CG would be ~260–280 mm from the firewall. If the aircraft has already flown well at 300 mm, trust that over this estimate.
 
 ## Still needed from Anton
-1. Tip-to-tip span (or wingtip panel length), now that the kink is at 1420 mm.
-2. Main wheel diameter (using ~95 mm from photos until measured).
+1. Main wheel diameter (using ~95 mm from photos until measured).
