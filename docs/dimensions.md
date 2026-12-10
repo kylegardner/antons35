@@ -11,6 +11,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | MTOW | 14 kg |
 | Fuel | 3 L tank, the only payload. Petrol/oil mix at ~0.74 kg/L is ~2.2 kg |
 | Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
+| Fuel tank position | On the CG (confirmed by Kyle), so CG does not shift as fuel burns |
 | Wingspan | 3.80 m |
 
 ## Wing (high wing on top of the pod, constant chord)
@@ -73,6 +74,6 @@ The tail on the aircraft is orange/white; the carbon tail measured in the worksh
 2. Wingtips: length of the upturned tip panel and its angle.
 3. Aileron span, chord and spanwise position.
 4. Is the carbon tail the same size as the orange tail now on the aircraft?
-5. CG position (mm aft of the wing LE) and where the fuel tank sits.
+5. CG position (mm aft of the wing LE). The tank sits on it.
 6. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
 7. Wing incidence relative to the pod / boom.
