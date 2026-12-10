@@ -26,7 +26,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Panels | Centre section plus outer panels with taped joints | 1147–1161, 1245, 1248 |
 | Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up: tip panel length and angle **UNKNOWN** | Kyle; 1200–1202, 1231–1233 |
 | LE position | ~14.5 cm aft of the pod front face (firewall) | 1305 |
-| Control surfaces | **UNKNOWN**: no aileron or flap hinge lines visible in the top views | |
+| Control surfaces | **Ailerons** on the wing trailing edge (confirmed by Kyle; not yet fitted in the photos). Span and chord **UNKNOWN** (Kyle measuring) | Kyle |
 
 ## Fuselage pod (box section, aramid/carbon)
 | Item | Value | Source photos |
@@ -71,7 +71,7 @@ The tail on the aircraft is orange/white; the carbon tail measured in the worksh
 ## Still needed from Anton
 1. Tail moment arm: firewall to stab leading edge (or overall length, prop to rudder TE).
 2. Wingtips: length of the upturned tip panel and its angle.
-3. Roll control: ailerons? If so, span and chord.
+3. Aileron span, chord and spanwise position.
 4. Is the carbon tail the same size as the orange tail now on the aircraft?
 5. CG position (mm aft of the wing LE) and where the fuel tank sits.
 6. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
