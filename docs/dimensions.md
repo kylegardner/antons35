@@ -28,6 +28,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Panels | Centre section plus outer panels with taped joints | 1147–1161, 1245, 1248 |
 | Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up (see below) | Kyle; 1200–1202, 1231–1233 |
 | LE position | ~14.5 cm aft of the pod front face (firewall) | 1305 |
+| Incidence | **1.5°** to the pod/boom (Kyle) | Kyle |
 | Flaps (each side) | 200–800 mm from centreline, 100 mm chord | Kyle |
 | Ailerons (each side) | 810–1420 mm from centreline, 100 mm chord | Kyle |
 | Flap/aileron build | 4 mm flat carbon sandwich (3 mm foam core), hinged to the rear of the wing TE | Kyle |
@@ -84,5 +85,4 @@ Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm r
 ## Still needed from Anton
 1. CG reference point (firewall or prop?) and the wing LE position from the same reference.
 2. Whether the 100 mm control surfaces add to the 340 mm chord.
-3. Main wheel diameter.
-4. Wing incidence relative to the pod / boom.
+3. Main wheel diameter (using ~95 mm from photos until measured).
