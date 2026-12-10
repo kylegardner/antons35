@@ -1,6 +1,6 @@
 # Anton's UAV: airframe dimensions from photos
 
-Measured from the photos in `Real Photos/` with the steel rule in shot. Figures are ±1–2 cm unless noted;
+Measured from the photos in `Real Photos/` plus Kyle's tape-measure photos (IMG_6357–6367) with the steel rule in shot. Figures are ±1–2 cm unless noted;
 anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes into Plane Maker.
 
 ## Given
@@ -18,7 +18,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 ## Wing (high wing on top of the pod, constant chord)
 | Item | Value | Source photos |
 |---|---|---|
-| Chord | **34 cm** (constant, rectangular planform) | 1267 foam core on rule (34 cm); 1245/1248 on aircraft (32–35 cm) |
+| Chord | **34 cm** (constant, rectangular planform; ~333 mm on the tape in IMG_6357) | 1267 foam core on rule (34 cm); 1245/1248 on aircraft (32–35 cm) |
 | Max thickness | ~4.8 cm (t/c ≈ 14 %) | 1254, 1268 |
 | Airfoil | Flat-bottomed (Clark Y-like), rounded LE | 1254, 1267, 1268 |
 | Spar tube | ~11–13 cm aft of LE (~35 % chord) | 1267 |
@@ -32,7 +32,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Flaps (each side) | 200–800 mm from centreline, 100 mm chord | Kyle |
 | Ailerons (each side) | 810–1420 mm from centreline, 100 mm chord | Kyle |
 | Flap/aileron build | 4 mm flat carbon sandwich (3 mm foam core), hinged to the rear of the wing TE | Kyle |
-| Wingtip panels | Upturned outboard of the ailerons, so roughly 1430–1900 mm from centreline (~470 mm). Dihedral **13.5°** (Kyle) | Kyle, 1200–1202 |
+| Wingtip panels | Kink at **~1390 mm** from centreline (panel joint in IMG_6359), so the tip panel is ~510 mm long. Dihedral **13.5°** (Kyle). The ailerons run to 1420 mm, just past the kink | Kyle, 6357, 6359 |
 
 ## Fuselage pod (box section, aramid/carbon)
 | Item | Value | Source photos |
@@ -57,16 +57,16 @@ Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm r
 
 | Item | Value | Source photos |
 |---|---|---|
-| H-stab span | ~64 cm | 1264, 1269 |
-| H-stab root chord (incl. elevator) | ~37 cm | 1264, 1269 |
-| H-stab tip chord | ~19 cm (tips cut back ~20 cm spanwise) | 1264, 1269 |
-| Elevator chord | ~13 cm, full span | 1264, 1269 |
+| H-stab span | **~650 mm** (IMG_6365; ~310 mm each side of the boom in IMG_6362) | 6365, 6362, 1264 |
+| H-stab root chord (incl. elevator) | **~365 mm** (Kyle: 1570–1930 mm from firewall = 360 mm) | 6365, Kyle |
+| H-stab tip chord | ~200 mm. LE straight for the centre ~220 mm, then swept back to the tips | 6365 |
+| Elevator chord | **~135 mm**, constant, full span | 6365 |
 | H-stab area (derived) | ≈ 0.19 m² | |
-| Fin height | ~40 cm | 1266 |
-| Fin root chord (incl. rudder) | ~33 cm | 1266, 1271 |
-| Fin tip chord | ~17 cm | 1266 |
-| Rudder chord | ~11–13 cm, full height | 1266, 1271 |
-| Fin area (derived) | ≈ 0.10 m² | |
+| Fin height (above boom) | **~410 mm** | 6366 |
+| Fin root chord (incl. rudder) | **~340–350 mm** | 6367, 1271 |
+| Fin tip chord | ~200 mm (swept LE, rudder hinge line vertical) | 6366, 1266 |
+| Rudder chord | ~130–145 mm, constant, full height | 6367, 1266 |
+| Fin area (derived) | ≈ 0.11 m² | |
 
 ## Landing gear
 | Item | Value |
