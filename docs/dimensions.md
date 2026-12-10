@@ -12,6 +12,7 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Fuel | 3 L tank, the only payload. Petrol/oil mix at ~0.74 kg/L is ~2.2 kg |
 | Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
 | Fuel tank position | On the CG (confirmed by Kyle), so CG does not shift as fuel burns |
+| CG (Kyle) | ~350 mm aft of the firewall, so **~205 mm aft of the wing LE (~60 % of the 340 mm chord)**. See stability check |
 | Wingspan | 3.80 m |
 
 ## Wing (high wing on top of the pod, constant chord)
@@ -25,9 +26,12 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Aspect ratio (derived) | ≈ 11.2 | |
 | Wing loading at MTOW | ≈ 10.8 kg/m² | |
 | Panels | Centre section plus outer panels with taped joints | 1147–1161, 1245, 1248 |
-| Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up: tip panel length and angle **UNKNOWN** | Kyle; 1200–1202, 1231–1233 |
+| Dihedral | **0°** across the main wing (confirmed by Kyle). Only the wingtip panels are angled up (see below) | Kyle; 1200–1202, 1231–1233 |
 | LE position | ~14.5 cm aft of the pod front face (firewall) | 1305 |
-| Control surfaces | **Ailerons** on the wing trailing edge (confirmed by Kyle; not yet fitted in the photos). Span and chord **UNKNOWN** (Kyle measuring) | Kyle |
+| Flaps (each side) | 200–800 mm from centreline, 100 mm chord | Kyle |
+| Ailerons (each side) | 810–1420 mm from centreline, 100 mm chord | Kyle |
+| Flap/aileron build | 4 mm flat carbon sandwich (3 mm foam core), hinged to the rear of the wing TE | Kyle |
+| Wingtip panels | Upturned outboard of the ailerons, so roughly 1430–1900 mm from centreline (~470 mm). Dihedral **13.5°** (Kyle) | Kyle, 1200–1202 |
 
 ## Fuselage pod (box section, aramid/carbon)
 | Item | Value | Source photos |
@@ -43,10 +47,12 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Item | Value |
 |---|---|
 | Material | Carbon tube, OD ≈ 2 cm (1257) |
-| Length / tail moment arm | **UNKNOWN**: no ruler shot along the boom |
+| Tail moment arm | Wing LE to stab LE ≈ 1425 mm. Wing ¼-chord to stab ¼-chord ≈ 1430 mm |
 
 ## Tail (conventional: fin and rudder on a horizontal stab with elevator)
-The tail on the aircraft is orange/white; the carbon tail measured in the workshop (1264–1300) looks like the same shape. **Assumed same geometry, to confirm.**
+**Use the new carbon tail** (1264–1300). The orange tail in the field photos is retired (Kyle).
+
+Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm root chord agrees with the photo measurement.
 
 | Item | Value | Source photos |
 |---|---|---|
@@ -69,11 +75,14 @@ The tail on the aircraft is orange/white; the carbon tail measured in the worksh
 | Track | ~30–35 cm (**ESTIMATE**) |
 | Configuration | **Taildragger with a tail wheel** (confirmed by Kyle). Tail wheel size and position unknown |
 
+## Stability check (rough)
+- Horizontal tail volume Vh = 0.19 × 1.43 / (1.29 × 0.34) ≈ **0.62**. Vertical tail volume Vv ≈ 0.029. Both are normal.
+- Estimated neutral point ≈ 0.43–0.48 c ≈ **145–165 mm aft of the wing LE (≈ 290–310 mm from the firewall)**.
+- A normal CG (25–33 % c) is 85–110 mm aft of the LE, **≈ 230–255 mm from the firewall**.
+- **A CG at 350 mm from the firewall would be behind the neutral point (unstable).** Check: (a) was it measured from the firewall or from the prop/spinner? (b) Do the 100 mm flaps and ailerons extend the 340 mm chord (making ~440 mm)? Even then the CG is ~47 % c, still aft.
+
 ## Still needed from Anton
-1. Tail moment arm: firewall to stab leading edge (or overall length, prop to rudder TE).
-2. Wingtips: length of the upturned tip panel and its angle.
-3. Aileron span, chord and spanwise position.
-4. Is the carbon tail the same size as the orange tail now on the aircraft?
-5. CG position (mm aft of the wing LE). The tank sits on it.
-6. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
-7. Wing incidence relative to the pod / boom.
+1. CG reference point (firewall or prop?) and the wing LE position from the same reference.
+2. Whether the 100 mm control surfaces add to the 340 mm chord.
+3. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
+4. Wing incidence relative to the pod / boom.
