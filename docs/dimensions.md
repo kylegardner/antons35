@@ -73,7 +73,7 @@ Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm r
 | Main gear | Carbon bow leg near the firewall, two wheels (1223–1226, 1305) |
 | Wheel diameter | ~9–10 cm (**ESTIMATE**) |
 | Track | ~30–35 cm (**ESTIMATE**) |
-| Configuration | **Taildragger with a tail wheel** (confirmed by Kyle). Tail wheel size and position unknown |
+| Configuration | **Taildragger with a tail skid** (no tail wheel, confirmed by Kyle). Skid position assumed at the tail, under the stab |
 
 ## Stability check (rough)
 - Horizontal tail volume Vh = 0.19 × 1.43 / (1.29 × 0.34) ≈ **0.62**. Vertical tail volume Vv ≈ 0.029. Both are normal.
@@ -84,5 +84,5 @@ Tailplane position: **1570–1930 mm aft of the firewall** (Kyle). That 360 mm r
 ## Still needed from Anton
 1. CG reference point (firewall or prop?) and the wing LE position from the same reference.
 2. Whether the 100 mm control surfaces add to the 340 mm chord.
-3. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
+3. Main wheel diameter.
 4. Wing incidence relative to the pod / boom.
