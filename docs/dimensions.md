@@ -9,6 +9,8 @@ anything marked **ESTIMATE** or **UNKNOWN** needs a tape measure before it goes 
 | Engine | DLE35 (35 cc single-cylinder petrol, twin canister mufflers) |
 | Propeller | SAIL 18x10 wood, 2-blade (label in IMG_1308) |
 | MTOW | 14 kg |
+| Fuel | 3 L tank, the only payload. Petrol/oil mix at ~0.74 kg/L is ~2.2 kg |
+| Empty weight (derived) | **~11.8 kg** (MTOW minus full fuel) |
 | Wingspan | 3.80 m |
 
 ## Wing (high wing on top of the pod, constant chord)
@@ -71,6 +73,6 @@ The tail on the aircraft is orange/white; the carbon tail measured in the worksh
 2. Wingtips: length of the upturned tip panel and its angle.
 3. Roll control: ailerons? If so, span and chord.
 4. Is the carbon tail the same size as the orange tail now on the aircraft?
-5. Empty weight and CG position (mm aft of the wing LE).
+5. CG position (mm aft of the wing LE) and where the fuel tank sits.
 6. Tail wheel diameter and where it mounts (boom or tail), and main wheel diameter.
 7. Wing incidence relative to the pod / boom.
