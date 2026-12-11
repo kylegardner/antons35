@@ -1,0 +1,17 @@
+  [   1.4] AP: Set airspeed 18 m/s
+  [ 337.5] AP: Set airspeed 18 m/s
+pitch    5: climb  8.95 m/s (dh/dt  8.84) at IAS 49.1 (drift -0.02 m/s/s), TAS 51.2, pitch 4.9, 440-545 m over 12 s, ended: time
+  [ 668.2] AP: Set airspeed 18 m/s
+pitch   10: climb 12.22 m/s (dh/dt 12.10) at IAS 45.0 (drift -0.03 m/s/s), TAS 47.3, pitch 9.8, 507-652 m over 12 s, ended: top
+  [1099.5] AP: Set airspeed 18 m/s
+pitch   15: climb 14.64 m/s (dh/dt 14.49) at IAS 40.7 (drift -0.02 m/s/s), TAS 42.7, pitch 14.9, 478-651 m over 12 s, ended: top
+  [1527.2] AP: Set airspeed 18 m/s
+pitch   20: climb 15.96 m/s (dh/dt 15.79) at IAS 36.6 (drift -0.02 m/s/s), TAS 38.4, pitch 19.8, 462-650 m over 12 s, ended: top
+  [1953.3] AP: Set airspeed 18 m/s
+pitch   25: climb 16.74 m/s (dh/dt 16.56) at IAS 32.4 (drift +0.00 m/s/s), TAS 34.0, pitch 24.7, 455-653 m over 12 s, ended: top
+  [2379.5] AP: Set airspeed 18 m/s
+pitch   30: climb 16.26 m/s (dh/dt 16.26) at IAS 27.3 (drift -0.05 m/s/s), TAS 28.6, pitch 30.2, 457-652 m over 12 s, ended: top
+  [2806.6] AP: Set airspeed 18 m/s
+pitch   35: climb 15.27 m/s (dh/dt 15.20) at IAS 22.9 (drift -0.01 m/s/s), TAS 24.0, pitch 35.5, 468-650 m over 12 s, ended: top
+  [3234.5] AP: Set airspeed 18 m/s
+pitch   40: climb 14.32 m/s (dh/dt 14.38) at IAS 19.9 (drift -0.04 m/s/s), TAS 20.9, pitch 40.2, 480-651 m over 12 s, ended: top

@@ -10,7 +10,7 @@ Aircraft: `Aircraft/Gardner Avionics/Antons35/Antons35.acf` (rev B), CG 300 mm, 
 | `xplane_plane.json` | SITL DREF map. Copy into the SITL run directory. |
 | `antons35_sitl.parm` | ArduPlane boot defaults, including the tuned values below. |
 | `ft.py` | Flight-test helper (MAVLink on udp 14571, X-Plane RREF reader, runway frame). `python3 ft.py` prints status; `python3 ft.py param NAME [VALUE]`. |
-| `t_*.py` | One script per test: takeoff, autotune, aspdcal, sweep, tecs, handling, stall, circuits. |
+| `t_*.py` | One script per test: takeoff, autotune, aspdcal, sweep, tecs, handling, stall, circuits, climb. |
 | `logs/` | CSV from each run (`*_HHMMSS.csv`), plus the circuits console output. |
 
 ## Running
@@ -77,6 +77,41 @@ ARSPD_RATIO 2.09. The sensor matches X-Plane IAS within 0.2 m/s.
 
 The elevator trim gradient is nearly flat, which means a small static margin.
 
+### Maximum climb (`t_climb.py`)
+
+**Test method:**
+- Full throttle, clean, wings level, 13.9 kg, no wind.
+- Legs run along y = −300 m, south of the runway.
+- Each run holds one pitch angle in FBWA, so the speed settles by itself.
+- The climb rate comes from the last 12 s before 650 m (about 450–650 m above home), as the energy rate dh/dt + (V/g)·dV/dt, with V the X-Plane TAS.
+- The speed drift was under 0.05 m/s per second in every run, so dh/dt and the energy rate agree within 0.2 m/s.
+- Results are in `logs/climb_results.json`, with the console output (`climb_console_5-40.txt`, `climb_console_44.txt`) and CSV logs alongside.
+
+| Pitch | IAS (m/s) | TAS (m/s) | Climb (m/s) |
+|---|---|---|---|
+| 44° | 17.5 | 18.4 | 13.6 |
+| 40° | 19.9 | 20.9 | 14.3 |
+| 35° | 22.9 | 24.0 | 15.3 |
+| 30° | 27.3 | 28.6 | 16.3 |
+| 25° | 32.4 | 34.0 | **16.7** |
+| 20° | 36.6 | 38.4 | 16.0 |
+| 15° | 40.7 | 42.7 | 14.6 |
+| 10° | 45.0 | 47.3 | 12.2 |
+| 5° | 49.1 | 51.2 | 9.0 |
+
+**Results:**
+- **Best climb: about 16.7 m/s at about 32 m/s IAS,** at 25° pitch.
+- **At 18 m/s IAS: about 13.8 m/s,** at about 44° pitch (interpolated between 17.5 and 19.9 m/s).
+- At full throttle, even a 5° climb settles at 49 m/s, nearly twice AIRSPEED_MAX (26 m/s). Full throttle should be limited in normal flight.
+
+**How believable this is:**
+- These figures depend on the engine model: 3.4 N·m at about 8500 rpm, or 4.1 hp.
+- If the real engine and prop give less power, the climb rate falls roughly in proportion to the power lost.
+
+**Why TECS couldn't be used:**
+- TECS was tried first, with SPDWEIGHT 2 so pitch holds the speed.
+- At 12–14 m/s it pitched past 60°, and the speed swung between 4.5 and 20 m/s, so it couldn't hold a steady low speed at full power.
+
 ### TECS
 
 | Setting | Value |
@@ -139,6 +174,6 @@ Ground steering with the fixed skid is weak: half rudder at 3 m/s turned only 17
 1. **Move the CG forward** to about 270–280 mm and/or cut elevator throw to about ±12°. Pitch is very sensitive and the static margin looks to be around 4 %.
 2. **Use a real wing airfoil** in Plane Maker, e.g. "NACA 2412 (popular).afl". Stall speed and stall behaviour are not credible with the propeller airfoil.
 3. **Limit flap to 30–50 %,** and add flap→elevator mixing or check the flap downwash in the .acf. Flaps cause a large nose-down trim change, and 100 % flap leaves the flaperons no roll authority.
-4. **Reduce power or THR_MAX.** Cruise needs only 13 % throttle and climbs are very steep at full power.
+4. **Reduce power or THR_MAX.** Cruise needs only 13 % throttle. At full throttle it climbs at about 14 m/s and 44° pitch even at 18 m/s, and settles near 49 m/s in a shallow climb.
 5. **Increase dihedral or move mass down** to fix the left spiral. Check prop torque too.
 6. **Use a steerable tailwheel or skid** for better ground handling.

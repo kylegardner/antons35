@@ -1,0 +1,7 @@
+  [   1.4] AP: Set airspeed 18 m/s
+  [ 134.2] AP: Set airspeed 18 m/s
+pitch   44: climb 13.61 m/s (dh/dt 13.57) at IAS 17.5 (drift +0.00 m/s/s), TAS 18.4, pitch 44.5, 491-652 m over 12 s, ended: top
+restored {'PTCH_LIM_MAX_DEG': 20.0, 'TECS_SINK_MAX': 4.0, 'THR_MAX': 100.0}
+  [ 135.7] AP: Unable to start landing sequence
+log: /Users/kylegardner/Documents/Coding/Antons35/sim/logs/climb_160421.csv
+RESULTS [{"pitch_cmd": 44.0, "climb": 13.613086302539116, "dhdt": 13.569258534019502, "ias": 17.48293387448346, "tas": 18.42482685159754, "ias_drift": 0.0006733087170211513, "pitch": 44.52671015551346, "roll_max": 15.71130656286191, "thr_min": 100, "alt0": 490.94, "alt1": 652.23, "span": 11.88642692565918, "mass": 13.900004386901855, "ended": "top"}]
