@@ -1,0 +1,39 @@
+LAND_FLAP_PERCNT 30.0 LAND_PITCH_DEG 5.0
+mission ack 0 (6 items)
+  [   0.4] AP: Flight plan received
+  [   1.4] AP: Mission: 1 LandStart
+  [   1.4] AP: Mission: 2 LoitAltitude
+-- wp 2 alt 60 ias 21.9
+t   2 AUTO alt  60.3 ias 21.9 x   271 y    56
+t  12 AUTO alt  58.6 ias 22.4 x   128 y  -113
+t  22 AUTO alt  58.5 ias 22.7 x   -33 y  -267
+  [  24.1] AP: Loiter to alt complete
+  [  24.1] AP: Mission: 3 WP
+  [  24.2] AP: Reached waypoint #3 dist 27m
+  [  24.2] AP: Mission: 4 WP
+-- wp 4 alt 60 ias 22.5
+t  32 AUTO alt  57.4 ias 22.0 x  -255 y  -249
+t  43 AUTO alt  49.9 ias 22.0 x  -477 y  -250
+  [  44.4] AP: Reached waypoint #4 dist 30m
+  [  44.4] AP: Mission: 5 WP
+-- wp 5 alt 47 ias 22.2
+t  53 AUTO alt  36.2 ias 21.6 x  -571 y  -124
+  [  57.0] AP: Reached waypoint #5 dist 30m
+  [  57.0] AP: Mission: 6 Land
+  [  57.0] AP: Landing approach start at 33.3m
+-- wp 6 alt 33 ias 21.7
+t  63 AUTO alt  34.6 ias 22.5 x  -472 y    39
+  [  64.0] AP: Landing glide slope 2.9 degrees
+t  73 AUTO alt  22.0 ias 17.5 x  -280 y    -0
+t  83 AUTO alt  13.3 ias 14.3 x  -124 y    -0
+t  93 AUTO alt   8.2 ias 14.0 x    16 y    -1
+  [  97.9] AP: Flare 3.0m sink=0.67 speed=14.2 dist=60.2
+TOUCHDOWN x 141 y -0 ias 13.9 pitch 2.1
+t 103 AUTO alt   0.0 ias 13.0 x   158 y    -0
+t 113 AUTO alt  -0.8 ias  7.9 x   261 y    -2
+t 123 AUTO alt  -1.0 ias  2.8 x   315 y    -8
+STOPPED x 324 y -8, rollout 183 m
+  [ 129.7] AP: Throttle disarmed
+  [ 129.8] AP: Distance from LAND point=174.85m
+armed False
+log: /Users/kylegardner/Documents/Coding/Antons35/sim/logs/land_162742.csv
