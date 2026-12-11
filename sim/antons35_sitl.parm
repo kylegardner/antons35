@@ -1,0 +1,107 @@
+# Antons35 SITL parameters (ArduPlane, --model xplane, frame "plane").
+# NAME,VALUE. Loaded as boot defaults on top of Tools/autotest/models/plane.parm.
+# Sim-only: RC comes from the ground station (RC override), so THR_FAILSAFE is off.
+#
+# Speeds from the .acf: 1.657 m2 wing, 15 kg MTOW -> clean stall ~10.5 m/s (CLmax ~1.3).
+AIRSPEED_STALL,11
+AIRSPEED_MIN,14
+AIRSPEED_CRUISE,18
+AIRSPEED_MAX,26
+ARSPD_USE,1
+# Cruise 18 m/s needs ~13 % throttle (airspeed sweep 2026-12-11)
+TRIM_THROTTLE,13
+THR_MAX,100
+THR_SLEWRATE,25
+PTCH_LIM_MAX_DEG,20
+PTCH_LIM_MIN_DEG,-20
+ROLL_LIMIT_DEG,45
+TECS_PITCH_MAX,15
+TECS_PITCH_MIN,-15
+TECS_SINK_MAX,4
+TECS_CLMB_MAX,5
+TECS_SINK_MIN,1.5
+# Outputs: 1 left flaperon, 2 elevator, 3 throttle, 4 rudder, 5 inner flaps (auto), 6 right flaperon.
+# Flaperons (outer surfaces) droop with the flaps: droop = flap% x 20 deg, so 50% flap = 15 deg inner, 10 deg outer.
+SERVO1_FUNCTION,24
+SERVO6_FUNCTION,25
+SERVO6_MIN,1000
+SERVO6_MAX,2000
+SERVO6_TRIM,1500
+SERVO2_FUNCTION,19
+SERVO3_FUNCTION,70
+SERVO4_FUNCTION,21
+SERVO5_FUNCTION,3
+SERVO5_MIN,1000
+SERVO5_MAX,2000
+SERVO5_TRIM,1000
+# Takeoff: taildragger with a fixed skid, steering = rudder in the prop wash.
+# Tail held down for steering to TKOFF_TDRAG_SPD1, then the tail comes up.
+TKOFF_ROTATE_SPD,13
+TKOFF_TDRAG_ELEV,100
+TKOFF_TDRAG_SPD1,8
+TKOFF_THR_MINACC,0
+TKOFF_THR_MINSPD,0
+TKOFF_THR_MAX,100
+TKOFF_PLIM_SEC,2
+TKOFF_FLAP_PCNT,0
+TKOFF_LVL_ALT,5
+GROUND_STEER_ALT,5
+STEER2SRV_P,1.5
+# Landing
+LAND_FLARE_ALT,3
+LAND_FLARE_SEC,2
+LAND_PITCH_DEG,5
+# 50 % flap gives a big nose-down trim change; 30 % flew a clean AUTO landing
+LAND_FLAP_PERCNT,30
+TECS_LAND_ARSPD,14
+TECS_LAND_SINK,0.6
+LAND_PF_ALT,6
+RTL_ALTITUDE,60
+WP_RADIUS,30
+WP_LOITER_RAD,60
+NAVL1_PERIOD,15
+# Modes on RC8 (MANUAL, FBWA, AUTO, RTL, LOITER, CRUISE)
+FLTMODE_CH,8
+FLTMODE1,0
+FLTMODE2,5
+FLTMODE3,10
+FLTMODE4,11
+FLTMODE5,12
+FLTMODE6,7
+# Sim conveniences
+THR_FAILSAFE,0
+RC_OVERRIDE_TIME,-1
+ARMING_RUDDER,0
+LOG_DISARMED,0
+# SITL GPS reports "not healthy" against X-Plane (timing); skip the GPS arming check (sim only)
+ARMING_SKIPCHK,8
+# Full servo range, so the xplane_plane.json ranges are the real travel limits
+SERVO1_MIN,1000
+SERVO1_MAX,2000
+SERVO2_MIN,1000
+SERVO2_MAX,2000
+SERVO4_MIN,1000
+SERVO4_MAX,2000
+# Manual flap input on RC6 (sim: ground station override)
+RC6_OPTION,208
+# Mission has a DO_LAND_START: RTL goes straight to the landing sequence
+RTL_AUTOLAND,2
+# --- Tuned in SITL with X-Plane, 2026-12-11 (CG 300 mm, 13.9 kg) ---
+# TECS
+TECS_TIME_CONST,5
+TECS_THR_DAMP,0.8
+TECS_VERT_ACC,3
+# Airspeed (ARSPD_AUTOCAL, checked against X-Plane IAS within 0.2 m/s)
+ARSPD_RATIO,2.09
+ARSPD_AUTOCAL,0
+# AUTOTUNE level 6
+RLL_RATE_P,0.856
+RLL_RATE_I,0.856
+RLL_RATE_D,0.054
+RLL_RATE_FF,0.867
+RLL2SRV_TCONST,0.5
+PTCH_RATE_P,0.792
+PTCH_RATE_I,0.594
+PTCH_RATE_D,0.0067
+PTCH_RATE_FF,0.446
+PTCH2SRV_TCONST,0.75

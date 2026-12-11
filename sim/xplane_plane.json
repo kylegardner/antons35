@@ -1,0 +1,39 @@
+# X-Plane DREF map for the Antons35 (ArduPlane SITL, --model xplane)
+# v0.2 - 11 Dec 2026: outer surfaces are flaperons (Kyle). v0.1: first flight test. Signs checked with a surface check in X-Plane (see sim/README.md).
+# Copy into the SITL working directory as xplane_plane.json.
+#
+# Plane Maker layout (tools/make_acf.py):
+#   Engine 0            = DLE-35RA, 18x10 prop
+#   Wing 1 (index 0,1)  = inner wing, "flap 1" on elements 1-3, "aileron 1" on 4-6
+#   Horiz stab (8,9)    = "elevator 1"
+#   Vert stab (10)      = "rudder 1"
+#
+# ArduPilot outputs: 1 left flaperon, 2 elevator, 3 throttle, 4 rudder, 5 inner flaps (0-30 deg),
+# 6 right flaperon. Flaperons = the outer surfaces ("aileron 1", elements 4-6): aileron plus
+# flap droop (ArduPlane adds flap% x full throw to the left output and subtracts it from the right).
+
+{
+    "settings" : { "debug" : 0 },
+
+    "sim/operation/override/override_engines" : { "type" : "fixed", "value" : 1 },
+    "sim/operation/override/override_control_surfaces" : { "type" : "fixed", "value" : 1 },
+
+    # DLE-35RA torque: 4.1 hp (the .acf's figure) at 8500 rpm = 3.4 N.m, linear in throttle
+    "sim/flightmodel/engine/ENGN_TRQ[0]" : { "type" : "range", "range" : 3.4, "channel" : 3 },
+
+    # flaperons +-20 deg, positive = TE down. Left (SERVO1): high = roll right or droop.
+    # Right (SERVO6): high = roll right (TE up), low = droop.
+    "sim/flightmodel2/wing/aileron1_deg[0]" : { "type" : "angle", "range" : 20, "channel" : 1 },
+    "sim/flightmodel2/wing/aileron1_deg[1]" : { "type" : "angle", "range" : -20, "channel" : 6 },
+
+    # elevator +-20 deg; SERVO2 high = nose up = TE up (negative)
+    "sim/flightmodel2/wing/elevator1_deg[8]" : { "type" : "angle", "range" : -20, "channel" : 2 },
+    "sim/flightmodel2/wing/elevator1_deg[9]" : { "type" : "angle", "range" : -20, "channel" : 2 },
+
+    # rudder +-25 deg, positive = TE right; SERVO4 high = yaw right
+    "sim/flightmodel2/wing/rudder1_deg[10]" : { "type" : "angle", "range" : 25, "channel" : 4 },
+
+    # flaps 0-30 deg (SERVO5 1000 us = up, 2000 us = 30 deg)
+    "sim/flightmodel2/wing/flap1_deg[0]" : { "type" : "range", "range" : 30, "channel" : 5 },
+    "sim/flightmodel2/wing/flap1_deg[1]" : { "type" : "range", "range" : 30, "channel" : 5 }
+}
