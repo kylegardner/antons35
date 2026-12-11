@@ -22,7 +22,7 @@ ready for X-Plane animation when this becomes the visual OBJ8 (needs the XPlane2
 
 **Geometry status (rev B, 2026-12-11).** Updated to Anton's measurements: the pod sits on top of the wing, boom 25 mm
 at 60 mm above the pod bottom, stab under the boom with the fin root LE over the stab LE, single 40 x 8 mm carbon bow with
-the axles at the firewall station, 125 mm wheels on a 500 mm track, pod bottom 275 mm above the ground, 120 mm tail skid at 1650 mm.
+the axles at the firewall station, 125 mm wheels on a 500 mm track, pod bottom 275 mm above the ground, 250 x 85 mm plastic skid plate (120 mm below the stab) from 1650 mm.
 Still assumed: simplified DLE35 geometry (upright cylinder, twin vertical mufflers), Clark Y airfoil scaled to 14 % with a flat
 bottom, GPS lid position. Open questions are listed at the end of `docs/dimensions.md`.
 

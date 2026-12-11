@@ -42,7 +42,7 @@ REV = "B"
 # rev A value for everything Anton changed, plus open questions (Notes column)
 NOTES = {
     "S2": "rev A 770", "S3": "rev A 490", "S13": "rev A 150", "S14": "rev A 20",
-    "S15": "rev A 1900 / ~80", "S17": "rev A 340; top view still says 340 - check",
+    "S15": "rev A 1900 / ~80; plate shape from Anton's skid photo", "S17": "rev A 340; top view still says 340 - check",
     "S22": "rev A 160", "S25": "rev A 260", "S26": "rev A 90", "S27": "rev A 240; front view 265",
     "S28": "rev A 95", "T4": "Anton: 355 on the list, 340 left on the top view",
     "T8": "rev A 175", "T9": "rev A 384", "T11": "rev A 220", "T12": "rev A 200",
@@ -280,9 +280,10 @@ def draw_side(ax, detail=None):
               (mm(RUD_HINGE_Y), fz0)], fill="#d9d9d9")
     rect(ax, mm(RUD_HINGE_Y), fz0, mm(FIN_TE_Y), fz1, fill="#bdbdbd")
     # skid
-    st, sy = mm(SKID_TOP_Z), mm(SKID_Y)
-    tx, tz_ = mm(SKID_TIP[0]), mm(SKID_TIP[1])
-    poly(ax, [(sy - 20, st), (sy + 12, st), (tx + 6, tz_), (tx - 14, tz_ - 4)], fill="#333")
+    s0, s1 = SKID_STRIP
+    rect(ax, mm(SKID_Y + s0), mm(SKID_TOP_Z - SKID_STRIP_H), mm(SKID_Y + s1), mm(SKID_TOP_Z),
+         fill="#333")
+    poly(ax, [(mm(y), mm(z)) for y, z in skid_outline()], fill="white")
     # engine
     tz = mm(THRUST_Z)
     rect(ax, -110, tz - 32.5, -40, tz + 42.5, fill="#dcdcdc")          # crankcase
@@ -347,9 +348,10 @@ def side_dims(ax):
     line(ax, (mm(POD_LEN), 0), (1310, 0), lw=0.35, ls=":", color=COL["A"])
     note(ax, "S14", v, "Boom outside diameter", (1150, mm(BOOM_Z + BOOM_D / 2)), (1080, 260),
          f"boom OD {mm(BOOM_D):.0f}", "A", value=f"{mm(BOOM_D):.0f}")
-    note(ax, "S15", v, "Tail skid station (aft of firewall) and length",
+    note(ax, "S15", v, "Tail skid: front station / plate length / depth below stab",
          (mm(SKID_TIP[0]), mm(SKID_TIP[1])), (2000, -120),
-         f"skid at {mm(SKID_Y):.0f}, {mm(SKID_LEN):.0f} long", "A", value=f"{mm(SKID_Y):.0f} / {mm(SKID_LEN):.0f}")
+         f"skid plate from {mm(SKID_Y):.0f}, {mm(SKID_LEN):.0f} long, {mm(SKID_DEPTH):.0f} below the stab", "A",
+         value=f"{mm(SKID_Y):.0f} / {mm(SKID_LEN):.0f} long / {mm(SKID_DEPTH):.0f} deep")
     # pod
     dim(ax, "S16", v, "Pod height", (495, 0), (495, top), 0.001, "M",
         tpos=0.3)

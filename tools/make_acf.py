@@ -51,7 +51,7 @@ PROP_Z, PROP_Y, PROP_R = D.PROP_Y, D.THRUST_Z, D.PROP_R
 ENG_HP, RPM_MAX, RPM_IDLE = 4.1, 8500.0, 1600.0
 
 MAIN_X, MAIN_Z, POD_CLEAR, WHEEL_R = D.WHEEL_TRACK / 2, D.GEAR_Y, -D.GROUND_Z, D.WHEEL_D / 2
-SKID_Z, SKID_TIP_Z = D.SKID_TIP           # skid tip station and height (raked aft)
+SKID_Z, SKID_TIP_Z = D.SKID_TIP           # lowest point of the skid plate
 SKID_ROOT_Y = D.SKID_TOP_Z
 AFL_WING = "Clark-Y (good propeller).afl"
 AFL_TAIL = "Flat Plate (very thin).afl"
@@ -243,7 +243,7 @@ def build(xp_root, out_dir):
         a.set(p + "_strut_preload_frc", 0.25 * w); a.set(p + "_strut_max_wgt_frc", 0.9 * w)
         a.set(p + "_strut_preload_def", m(0.005)); a.set(p + "_strut_max_wgt_def", m(0.02)); a.set(p + "_damp", 0.15 * w)
     p = "_gear/2/"
-    tail_leg = SKID_ROOT_Y - SKID_TIP_Z - 0.01   # tip of the raked skid (tiny 10 mm "wheel")
+    tail_leg = SKID_ROOT_Y - SKID_TIP_Z - 0.01   # to the bottom of the skid plate (tiny 10 mm "wheel")
     a.set(p + "_gear_type", 2); a.set(p + "_gear_x", 0.0); a.set(p + "_gear_y", m(SKID_ROOT_Y)); a.set(p + "_gear_z", m(SKID_Z))
     a.set(p + "_leg_len", m(tail_leg)); a.set(p + "_tire_radius", m(0.01)); a.set(p + "_tire_swidth", m(0.01))
     a.set(p + "_gear_brakes", 0); a.set(p + "_steerdeg_lospeed", 0.0); a.set(p + "_steerdeg_hispeed", 0.0)

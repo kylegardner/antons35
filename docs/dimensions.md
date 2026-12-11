@@ -80,7 +80,7 @@ Tailplane position: **1570–1935 mm aft of the firewall** (Kyle). Mounting (Ant
 | Track | **500 mm wheel centres (Anton)** (was ~384 estimate) |
 | Pod bottom above ground | **275 mm (Anton**, list and side view; 265 written on the front view) |
 | Prop tip clearance | **120 mm on the ground (Anton)**. Level-attitude geometry gives ~106 mm, so 120 matches the tail-down ground attitude |
-| Configuration | **Taildragger with a tail skid** (no tail wheel, confirmed by Kyle). Skid at **1650 mm** aft of the firewall, **120 mm long (Anton)**, under the stab. Ground attitude ≈ 7° nose-up |
+| Configuration | **Taildragger with a tail skid** (no tail wheel, confirmed by Kyle). Skid (Anton's photo): a vertical white corrugated-plastic plate **~250 mm long × ~85 mm deep**, raked front edge and rounded rear, glued into a ~25 mm carbon channel that Velcros to the underside of the tailplane. Front edge at **1650 mm** aft of the firewall; reaches **120 mm below the stab (Anton S15)**. Ground attitude ≈ 6° nose-up, which gives ~125 mm prop clearance (Anton: 120) |
 
 ## Stability check (rough, rev B geometry)
 Treating the 100 mm flaps/ailerons as extending the chord to 455 mm from 200 to 1420 mm (script-checked, same method for both revisions):
@@ -97,4 +97,4 @@ Treating the 100 mm flaps/ailerons as extending the chord to 455 mm from 200 to 
 4. **Pod bottom height**: 275 on the list and side view, 265 on the front view (275 used).
 5. **D3** wing LE below the pod bottom: 52 on the list, 50 on the detail sheet (52 used).
 6. "Flaps" written and crossed out under the right-wing flap on the top view: meaning unclear.
-7. A photo of a white corrugated-plastic panel (~270 × 130 mm) on a carbon strip with Velcro tabs came with the markup; it isn't labelled. Possibly a hatch or fairing; not modelled.
+7. ~~Unlabelled white panel photo~~: it is the tail skid (Kyle, 2026-12-11), now modelled. Plate size scaled from the ruler in the photo (±5 mm); the 120 mm depth is Anton's.

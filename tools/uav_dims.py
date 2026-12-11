@@ -66,9 +66,18 @@ WHEEL_TRACK = 0.500        # wheel centres, T9/F10 (was 0.384)
 GEAR_HALF_TRACK = WHEEL_TRACK / 2 - 0.022   # bow end (axle stub 22 mm)
 GEAR_BOW_W, GEAR_BOW_T = 0.040, 0.008       # carbon bow section, F13 (was 30 x 6)
 GROUND_Z = -0.275          # pod bottom 275 above ground, S27/F11 (was 0.240)
-SKID_Y = 1.650             # tail skid station, S15 (was 1.900)
-SKID_LEN = 0.120           # S15 (was ~0.080)
-SKID_RAKE = math.radians(30)  # skid raked aft from vertical (from the photos)
+# Tail skid (Anton's photo, 2026-12-11): a vertical white corrugated-plastic
+# plate ~250 x 85 mm with a raked front edge and rounded rear, glued into a
+# ~25 mm carbon channel that Velcros to the underside of the tailplane.
+SKID_Y = 1.650             # skid front edge station, S15 (was 1.900)
+SKID_DEPTH = 0.120         # total drop below the stab, S15 "120" (strip + plate)
+SKID_STRIP_H = 0.030       # carbon channel + Velcro
+SKID_STRIP = (0.009, 0.253)  # channel fore/aft extent from the skid front
+SKID_PLATE_T = 0.004
+# plate outline (aft of the front edge, down from the channel), metres
+SKID_PROFILE = [(0.000, 0.000), (0.050, 0.068), (0.080, 0.075), (0.112, 0.080),
+                (0.160, 0.085), (0.212, 0.085), (0.237, 0.075), (0.248, 0.056),
+                (0.248, 0.000)]
 
 
 # ----------------------------------------------------------------------------
@@ -141,4 +150,15 @@ FIN_LE_Y = STAB_LE_Y + FIN_LE_OFF
 FIN_TE_Y = FIN_LE_Y + FIN_ROOT_C                # 20 mm ahead of the elevator TE
 RUD_HINGE_Y = FIN_TE_Y - RUD_C
 SKID_TOP_Z = STAB_Z - TAIL_THK / 2
-SKID_TIP = (SKID_Y + SKID_LEN * math.sin(SKID_RAKE), SKID_TOP_Z - SKID_LEN * math.cos(SKID_RAKE))
+SKID_LEN = max(x for x, z in SKID_PROFILE)
+_plate_k = (SKID_DEPTH - SKID_STRIP_H) / max(z for x, z in SKID_PROFILE)
+
+
+def skid_outline():
+    """Skid plate outline as (station y, height z), closed along the channel."""
+    z0 = SKID_TOP_Z - SKID_STRIP_H
+    return [(SKID_Y + x, z0 - z * _plate_k) for x, z in SKID_PROFILE]
+
+
+# lowest point of the skid (ground contact in the tail-down attitude)
+SKID_TIP = min(((y, z) for y, z in skid_outline()), key=lambda p: (p[1], -p[0]))

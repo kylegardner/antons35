@@ -277,15 +277,12 @@ def build():
     # tail mount block on the boom
     box("Tail_mount", 0, STAB_LE_Y + 0.14, BOOM_Z, 0.03, 0.10, 0.03, c_air, M["black"], 0.003)
 
-    # --- Tail skid: short carbon strip under the stab ----------------------
-    skid_top = SKID_TOP_Z
-    ty, tz = SKID_TIP
-    skid_v = []
-    for w in (-0.006, 0.006):
-        skid_v += [(w, SKID_Y - 0.02, skid_top), (w, SKID_Y + 0.012, skid_top),
-                   (w, ty + 0.006, tz), (w, ty - 0.014, tz - 0.004)]
-    skid_f = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
-    mesh_object("Tail_skid", skid_v, skid_f, c_gear, M["carbon"])
+    # --- Tail skid: white plastic plate in a carbon channel, Velcroed under the stab
+    s0, s1 = SKID_STRIP
+    box("Tail_skid_channel", 0, SKID_Y + (s0 + s1) / 2, SKID_TOP_Z - SKID_STRIP_H / 2,
+        0.020, s1 - s0, SKID_STRIP_H, c_gear, M["carbon"], 0.002)
+    v, f = plate(skid_outline(), lambda u, vv, w: (w, u, vv), SKID_PLATE_T)
+    mesh_object("Tail_skid", v, f, c_gear, M["muffler"])
 
     # --- Engine (DLE35, upright cylinder, twin canister mufflers) ----------
     box("Engine_crankcase", 0, -0.075, THRUST_Z + 0.005, 0.07, 0.07, 0.075,

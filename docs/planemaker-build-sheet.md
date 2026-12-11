@@ -97,9 +97,9 @@ Tip-to-tip projected span check: 2 × (1.42 + 0.514 × cos 13.5°) = 3.84 m ✔
 | Field | Main gear (L/R) | Tail skid |
 |---|---|---|
 | Type | Fixed, carbon bow leg | Fixed skid (no wheel) |
-| Position | X ±0.25 (500 mm track), Z = 0.00 (axles at the firewall) | X 0, Z ≈ 1.71 (tip of a 120 mm skid at 1.65, raked aft) |
+| Position | X ±0.25 (500 mm track), Z = 0.00 (axles at the firewall) | X 0, Z ≈ 1.86 (lowest point of the 250 mm skid plate that starts at 1.65), 120 mm below the stab |
 | Tyre diameter | 0.125 m | — |
-| Pod-bottom height at the mains | 0.275 m (Anton). Ground attitude ≈ 7° nose-up, prop clearance ~120 mm | |
+| Pod-bottom height at the mains | 0.275 m (Anton). Ground attitude ≈ 6° nose-up, prop clearance ~120 mm | |
 | Steering | none (rudder only) | |
 
 ## Systems
