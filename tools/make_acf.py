@@ -9,6 +9,8 @@ Usage:
     python3 make_acf.py "<X-Plane 12 root>" [output_dir]
 
 Writes <output_dir>/Antons35.acf (default: <X-Plane 12>/Aircraft/Gardner Avionics/Antons35).
+Also copies model/xplane/ (the exterior OBJ8, its palette texture and the menu icons)
+into the aircraft folder; run tools/export_xplane_obj.py and make_xplane_icon.py first.
 Open the result once in Plane Maker and File > Save so it rebuilds its geometry caches.
 
 Coordinates: X-Plane feet. Reference point = firewall face, centreline, pod bottom.
@@ -55,6 +57,12 @@ SKID_Z, SKID_TIP_Z = D.SKID_TIP           # lowest point of the skid plate
 SKID_ROOT_Y = D.SKID_TOP_Z
 AFL_WING = "Clark-Y (good propeller).afl"
 AFL_TAIL = "Flat Plate (very thin).afl"
+OBJ_FILE = "antons35.obj"                 # in <aircraft>/objects/
+OBJ_SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model", "xplane")
+# Plane Maker parts are kept for the flight model but not drawn (the OBJ is the look).
+# invis + rmod = 1 is what Laminar's PA-18 uses on the parts its OBJs replace.
+HIDDEN = ["_wing/0/", "_wing/1/", "_wing/2/", "_wing/3/", "_wing/8/", "_wing/9/", "_wing/10/",
+          "_body/0/", "_body/21/", "_blad/0/"]
 
 def qc_sweep(root, tip, semi, tip_le_off):
     """Quarter-chord sweep (deg) for a panel with the given LE offset at the tip."""
@@ -116,8 +124,15 @@ def build(xp_root, out_dir):
                  "acf/_is_general_aviation": 0, "acf/_is_experimental": 1, "acf/_is_ultralight": 1}.items():
         a.set(k, v)
 
-    # strip the Cub's 3D objects so X-Plane draws the Plane Maker geometry
-    a.drop("_obja/"); a.set("_obja/count", 0)
+    # exterior = the Blender model (objects/antons35.obj, made by export_xplane_obj.py).
+    # Its origin is the .acf reference point, so it is attached at 0,0,0. The Cub's
+    # own objects are dropped.
+    a.drop("_obja/"); a.set("_obja/count", 1)
+    for k, v in {"_obj_flags": 24, "_v10_att_body": -1, "_v10_att_gear": -1, "_v10_att_wing": -1,
+                 "_v10_att_file_stl": OBJ_FILE, "_v10_is_internal": 0, "_v10_steers_with_gear": 0,
+                 "_v10_att_x_acf_prt_ref": 0.0, "_v10_att_y_acf_prt_ref": 0.0, "_v10_att_z_acf_prt_ref": 0.0,
+                 "_v10_att_phi_ref": 0.0, "_v10_att_psi_ref": 0.0, "_v10_att_the_ref": 0.0}.items():
+        a.set("_obja/0/" + k, v)
 
     # weights, CG, fuel (lb / ft)
     a.set("acf/_m_empty", EMPTY * LB); a.set("acf/_m_max", MTOW * LB)
@@ -156,7 +171,6 @@ def build(xp_root, out_dir):
         a.set(p + "_semilen_SEG", m(W1_SEMI)); a.set(p + "_els", W1_ELS)
         a.set(p + "_dihed_design", 0.0); a.set(p + "_sweep_design", 0.0)
         a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(WING_Y)); a.set(p + "_part_z", m(WING_LE_Z + 0.25 * W1_CHORD))
-        a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
         for n in (1, 2, 3): a.set(p + f"_afl_file_{n}", AFL_WING)
         for i in range(10):
             a.set(p + f"_flap1/{i}", 1 if i in FLAP_ELS else 0)
@@ -187,7 +201,6 @@ def build(xp_root, out_dir):
         a.set(p + "_Croot", m(HS_ROOT)); a.set(p + "_Ctip", m(HS_TIP)); a.set(p + "_semilen_SEG", m(HS_SEMI))
         a.set(p + "_sweep_design", hs_sweep); a.set(p + "_dihed_design", 0.0)
         a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(HS_Y)); a.set(p + "_part_z", m(HS_LE_Z + 0.25 * HS_ROOT))
-        a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
         for n in (1, 2, 3): a.set(p + f"_afl_file_{n}", AFL_TAIL)
     a.set("acf/_elev1_cratR", ELEV_CHORD / HS_ROOT); a.set("acf/_elev1_cratT", ELEV_CHORD / HS_TIP)
     a.set("acf/_elev1_up", 20.0); a.set("acf/_elev1_dn", 20.0)
@@ -197,7 +210,6 @@ def build(xp_root, out_dir):
     a.set(p + "_Croot", m(VS_ROOT)); a.set(p + "_Ctip", m(VS_TIP)); a.set(p + "_semilen_SEG", m(VS_SEMI))
     a.set(p + "_sweep_design", qc_sweep(VS_ROOT, VS_TIP, VS_SEMI, VS_TIP_LE_OFF)); a.set(p + "_dihed_design", 90.0)
     a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(VS_Y)); a.set(p + "_part_z", m(VS_LE_Z + 0.25 * VS_ROOT))
-    a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
     for n in (1, 2, 3): a.set(p + f"_afl_file_{n}", AFL_TAIL)
     a.set("acf/_rudd1_cratR", RUDD_CHORD / VS_ROOT); a.set("acf/_rudd1_cratT", RUDD_CHORD / VS_TIP)
     a.set("acf/_rudd1_lf", 25.0); a.set("acf/_rudd1_rt", 25.0)
@@ -229,7 +241,6 @@ def build(xp_root, out_dir):
         a.set(p + "_s_dim", len(stations)); a.set(p + "_r_dim", 10)
         a.set(p + "_part_x", 0.0); a.set(p + "_part_y", 0.0); a.set(p + "_part_z", 0.0)
         a.set(p + "_part_cd", cd); a.set(p + "_part_rad", m(rad))
-        a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
     a.set("_body/0/_descrip", "pod"); a.set("_body/21/_descrip", "boom"); a.set("_body/21/_engn_for_body", -1)
 
     # ---- gear: bow-leg mains + tail skid (modelled as a tiny unbraked wheel)
@@ -250,7 +261,18 @@ def build(xp_root, out_dir):
     a.set(p + "_strut_preload_frc", 0.03 * w); a.set(p + "_strut_max_wgt_frc", 0.2 * w)
     a.set(p + "_strut_preload_def", m(0.003)); a.set(p + "_strut_max_wgt_def", m(0.01)); a.set(p + "_damp", 0.05 * w)
 
+    for p in HIDDEN:
+        a.set(p + "_part_specs_invis", 1); a.set(p + "_part_specs_rmod", 1)
+
     os.makedirs(out_dir, exist_ok=True)
+    obj_dir = os.path.join(out_dir, "objects")
+    os.makedirs(obj_dir, exist_ok=True)
+    for f in (OBJ_FILE, "antons35_palette.png"):
+        shutil.copyfile(os.path.join(OBJ_SRC, f), os.path.join(obj_dir, f))
+    for f in ("Antons35_icon11.png", "Antons35_icon11_thumb.png"):
+        src = os.path.join(OBJ_SRC, f)
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(out_dir, f))
     out = os.path.join(out_dir, "Antons35.acf")
     a.write(out)
     print("wrote", out)
