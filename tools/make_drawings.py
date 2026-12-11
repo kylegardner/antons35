@@ -32,11 +32,27 @@ PNG_DIR = os.environ.get("PNG_DIR")          # optional per-page PNGs for checki
 A3 = (420.0, 297.0)                          # mm, landscape
 MM = 1 / 25.4
 LINE = "#111111"
-COL = {"M": "#1f4fb4",   # measured from photos / tape
+COL = {"A": "#7a2c9e",   # measured by Anton on the rev A drawings
+       "M": "#1f4fb4",   # measured from photos / tape
        "K": "#127a3a",   # given or confirmed by Kyle
-       "E": "#d0322a"}   # estimate: please measure
-STATUS_TXT = {"M": "measured (photos/tape)", "K": "given / confirmed by Kyle",
-              "E": "ESTIMATE - please measure"}
+       "E": "#d0322a"}   # estimate: still to confirm
+STATUS_TXT = {"A": "measured by Anton", "M": "measured (photos/tape)",
+              "K": "given / confirmed by Kyle", "E": "ESTIMATE - still to confirm"}
+REV = "B"
+# rev A value for everything Anton changed, plus open questions (Notes column)
+NOTES = {
+    "S2": "rev A 770", "S3": "rev A 490", "S13": "rev A 150", "S14": "rev A 20",
+    "S15": "rev A 1900 / ~80", "S17": "rev A 340; top view still says 340 - check",
+    "S22": "rev A 160", "S25": "rev A 260", "S26": "rev A 90", "S27": "rev A 240; front view 265",
+    "S28": "rev A 95", "T4": "Anton: 355 on the list, 340 left on the top view",
+    "T8": "rev A 175", "T9": "rev A 384", "T11": "rev A 220", "T12": "rev A 200",
+    "T14": "rev A 135", "S12": "rev A 135 (Anton T14)", "T15": "rev A ~280", "T16": "not answered", "F5": "rev A 175",
+    "F10": "rev A 384", "F11": "rev A 240; 265 written on front view, 275 on list",
+    "F12": "rev A 71; 120 is tail-down on the ground (~106 with the pod level)", "F13": "rev A 30 x 6",
+    "D3": "rev A 46; 50 on detail sheet, 52 on list", "D4": "Anton put a '?' here",
+    "D5": "Anton put a '?' here", "D7": "rev A 20; fin TE now 20 ahead of elevator TE",
+    "D11": "confirmed", "D12": "confirmed", "S21": "confirmed",
+}
 
 DIMS = []                # (id, view, description, value text, status)
 
@@ -66,16 +82,16 @@ def title_block(fig):
                              transform=fig.transFigure, fill=False, lw=1.0, color=LINE))
     t = lambda x, y, s, **k: fig.text(x / A3[0], y / A3[1], s, **{"fontsize": 7, "va": "bottom", **k})
     t(x0 + 2, y0 + 15, "ANTON'S UAV (DLE35, 3.84 m span)", weight="bold", fontsize=8)
-    t(x0 + 2, y0 + 9, f"Draft for checking - rev A - {date.today().isoformat()}")
+    t(x0 + 2, y0 + 9, f"Rev {REV} - Anton's measurements applied - {date.today().isoformat()}")
     t(x0 + 2, y0 + 3, "All dimensions in mm. Datum: firewall face / centreline / pod bottom")
     # legend
     lx = 14
     for i, (k, c) in enumerate(COL.items()):
-        fig.text((lx + i * 62) / A3[0], 12 / A3[1], "■ " + STATUS_TXT[k], color=c,
+        fig.text((lx + i * 52) / A3[0], 12 / A3[1], "■ " + STATUS_TXT[k], color=c,
                  fontsize=7.5, va="bottom")
     fig.text(lx / A3[0], 17 / A3[1],
-             "Anton: please cross out anything wrong and write the real value next to it. "
-             "Dimension IDs (S1, T1 ...) are listed on the last page.",
+             "Purple = Anton's measurement (rev A markup). Red = still an estimate. "
+             "Dimension IDs (S1, T1 ...) are listed on the last pages.",
              fontsize=7.5, va="bottom", style="italic")
 
 
@@ -260,13 +276,13 @@ def draw_side(ax, detail=None):
          fill="#888")
     # fin + rudder
     fz0, fz1 = mm(FIN_Z0), mm(FIN_Z0 + FIN_H)
-    poly(ax, [(mm(FIN_LE_Y), fz0), (mm(STAB_TE_Y - FIN_TIP_C), fz1), (mm(RUD_HINGE_Y), fz1),
+    poly(ax, [(mm(FIN_LE_Y), fz0), (mm(FIN_TE_Y - FIN_TIP_C), fz1), (mm(RUD_HINGE_Y), fz1),
               (mm(RUD_HINGE_Y), fz0)], fill="#d9d9d9")
-    rect(ax, mm(RUD_HINGE_Y), fz0, mm(STAB_TE_Y), fz1, fill="#bdbdbd")
+    rect(ax, mm(RUD_HINGE_Y), fz0, mm(FIN_TE_Y), fz1, fill="#bdbdbd")
     # skid
-    st = mm(STAB_Z - TAIL_THK / 2)
-    sy = mm(SKID_Y)
-    poly(ax, [(sy - 60, st), (sy - 20, st), (sy + 20, st - 75), (sy - 5, st - 80)], fill="#333")
+    st, sy = mm(SKID_TOP_Z), mm(SKID_Y)
+    tx, tz_ = mm(SKID_TIP[0]), mm(SKID_TIP[1])
+    poly(ax, [(sy - 20, st), (sy + 12, st), (tx + 6, tz_), (tx - 14, tz_ - 4)], fill="#333")
     # engine
     tz = mm(THRUST_Z)
     rect(ax, -110, tz - 32.5, -40, tz + 42.5, fill="#dcdcdc")          # crankcase
@@ -275,7 +291,7 @@ def draw_side(ax, detail=None):
         z = tz + 55 + k * 10
         rect(ax, -120, z, -40, z + 4, fill="#cfcfcf", lw=0.4)
     rect(ax, -117.5, tz + 133, -42.5, tz + 151, fill="#dcdcdc")       # head
-    rect(ax, -38.5, tz + 60, -11.5, tz + 200, fill="white")            # muffler
+    rect(ax, -38.5, tz + 60, -11.5, mm(MUFFLER_TOP_Z), fill="white")            # muffler
     rect(ax, -45.5, tz + 40, -10.5, tz + 100, fill="#dcdcdc", lw=0.6)  # muffler body
     line(ax, (-45, tz - 25), (0, tz - 25), lw=1.2, color="#999")       # standoffs
     line(ax, (-45, tz + 35), (0, tz + 35), lw=1.2, color="#999")
@@ -286,12 +302,12 @@ def draw_side(ax, detail=None):
     poly(ax, [(mm(PROP_Y) - 6, tz - pr), (mm(PROP_Y) + 6, tz - pr), (mm(PROP_Y) + 6, tz + pr),
               (mm(PROP_Y) - 6, tz + pr)], fill="#d8b48a", lw=0.6)
     # gear
-    rect(ax, mm(GEAR_Y) - 15, AXLE_Z, mm(GEAR_Y) + 15, 0, fill="#333")
+    rect(ax, mm(GEAR_Y - GEAR_BOW_W / 2), AXLE_Z, mm(GEAR_Y + GEAR_BOW_W / 2), 0, fill="#333")
     ax.add_patch(Circle((mm(GEAR_Y), AXLE_Z), mm(WHEEL_D) / 2, fc="#222", ec=LINE, lw=0.8, zorder=3))
     ax.add_patch(Circle((mm(GEAR_Y), AXLE_Z), 20, fc="#bbb", ec=LINE, lw=0.5, zorder=3))
     # firewall line
     line(ax, (0, -10), (0, mm(POD_H) + 10), lw=1.4)
-    cg_mark(ax, mm(0.300), 110)
+    cg_mark(ax, mm(0.300), 120)
 
 
 def side_dims(ax):
@@ -301,43 +317,44 @@ def side_dims(ax):
     top = mm(POD_H)
     # along the top
     dim(ax, "S1", v, "Firewall to wing LE", (0, top), (mm(WING_LE_Y), top), 40, "K")
-    dim(ax, "S2", v, "Pod length, firewall to tail-cone tip", (0, top), (mm(POD_LEN), top), 95, "M")
+    dim(ax, "S2", v, "Pod length, firewall to tail-cone tip", (0, top), (mm(POD_LEN), top), 95, "A")
     dim(ax, "S3", v, "Firewall to start of tail-cone taper", (0, top), (mm(POD_CONE_START), top),
-        67, "E")
-    ax.text(330, 165, "CG  S4  300 from firewall (fuel tank on CG)", fontsize=6.5, ha="center",
+        67, "A")
+    ax.text(330, 170, "CG  S4  300 from firewall (fuel tank on CG)", fontsize=6.5, ha="center",
             color=COL["K"], va="bottom", zorder=7,
             bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85))
     DIMS.append(("S4", v, "Firewall to CG (fuel tank on the CG)", "300", "K"))
     dim(ax, "S5", v, "Firewall to tailplane LE", (0, mm(FIN_Z0 + FIN_H)),
         (mm(STAB_LE_Y), mm(FIN_Z0 + FIN_H)), 60, "K")
-    dim(ax, "S6", v, "Firewall to tailplane / rudder TE", (0, mm(FIN_Z0 + FIN_H)),
+    dim(ax, "S6", v, "Firewall to tailplane TE (rudder TE is 20 further forward)", (0, mm(FIN_Z0 + FIN_H)),
         (mm(STAB_TE_Y), mm(FIN_Z0 + FIN_H)), 100, "K")
-    dim(ax, "S7", v, "Fin tip chord (incl. rudder)", (mm(STAB_TE_Y - FIN_TIP_C), mm(FIN_Z0 + FIN_H)),
-        (mm(STAB_TE_Y), mm(FIN_Z0 + FIN_H)), 25, "M")
+    dim(ax, "S7", v, "Fin tip chord (incl. rudder)", (mm(FIN_TE_Y - FIN_TIP_C), mm(FIN_Z0 + FIN_H)),
+        (mm(FIN_TE_Y), mm(FIN_Z0 + FIN_H)), 25, "M")
     # fin
-    dim(ax, "S8", v, "Fin height above boom", (mm(STAB_TE_Y), mm(FIN_Z0)),
-        (mm(STAB_TE_Y), mm(FIN_Z0 + FIN_H)), -40, "M")
+    dim(ax, "S8", v, "Fin height above boom", (mm(FIN_TE_Y), mm(FIN_Z0)),
+        (mm(FIN_TE_Y), mm(FIN_Z0 + FIN_H)), -40, "M")
     dim(ax, "S9", v, "Fin root chord (incl. rudder)", (mm(FIN_LE_Y), mm(FIN_Z0)),
-        (mm(STAB_TE_Y), mm(FIN_Z0)), 30, "M", tpos=0.35)
+        (mm(FIN_TE_Y), mm(FIN_Z0)), 30, "M", tpos=0.35)
     dim(ax, "S10", v, "Rudder chord", (mm(RUD_HINGE_Y), mm(FIN_Z0 + FIN_H * 0.55)),
-        (mm(STAB_TE_Y), mm(FIN_Z0 + FIN_H * 0.55)), 0.001, "M")
+        (mm(FIN_TE_Y), mm(FIN_Z0 + FIN_H * 0.55)), 0.001, "M")
     # tailplane underneath
     dim(ax, "S11", v, "Tailplane root chord (incl. elevator)", (mm(STAB_LE_Y), mm(STAB_Z)),
         (mm(STAB_TE_Y), mm(STAB_Z)), -150, "K")
     dim(ax, "S12", v, "Elevator chord", (mm(ELEV_HINGE_Y), mm(STAB_Z)), (mm(STAB_TE_Y), mm(STAB_Z)),
-        -110, "M")
+        -110, "A")
     dim(ax, "S13", v, "Boom centreline height above pod bottom", (1300, 0), (1300, mm(BOOM_Z)),
-        30, "E")
-    line(ax, (mm(POD_LEN), 0), (1310, 0), lw=0.35, ls=":", color=COL["E"])
+        30, "A")
+    line(ax, (mm(POD_LEN), 0), (1310, 0), lw=0.35, ls=":", color=COL["A"])
     note(ax, "S14", v, "Boom outside diameter", (1150, mm(BOOM_Z + BOOM_D / 2)), (1080, 260),
-         "boom OD 20", "M", value="20")
+         f"boom OD {mm(BOOM_D):.0f}", "A", value=f"{mm(BOOM_D):.0f}")
     note(ax, "S15", v, "Tail skid station (aft of firewall) and length",
-         (mm(SKID_Y) + 5, mm(STAB_Z) - 60), (2000, -60), "skid at 1900, ~80 long", "E", value="1900 / ~80")
+         (mm(SKID_TIP[0]), mm(SKID_TIP[1])), (2000, -120),
+         f"skid at {mm(SKID_Y):.0f}, {mm(SKID_LEN):.0f} long", "A", value=f"{mm(SKID_Y):.0f} / {mm(SKID_LEN):.0f}")
     # pod
-    dim(ax, "S16", v, "Pod height", (470, 0), (470, top), 0.001, "M",
-        tpos=0.75)
+    dim(ax, "S16", v, "Pod height", (495, 0), (495, top), 0.001, "M",
+        tpos=0.3)
     # wing
-    dim(ax, "S17", v, "Wing chord (no flap)", (mm(WING_LE_Y), -60), (TE_Y, -60), -60, "K")
+    dim(ax, "S17", v, "Wing chord (no flap)", (mm(WING_LE_Y), -60), (TE_Y, -60), -60, "A")
     te = tuple(mm(v) for v in te_point(0.5))
     dim(ax, "S18", v, "Flap / aileron chord (behind wing TE)", (te[1], -60),
         (te[1] + mm(SURF_CHORD), -60), -60, "K")
@@ -347,23 +364,23 @@ def side_dims(ax):
          "incidence 1.5° (TE down)", "K", value="1.5°")
     note(ax, "S21", v, "Wing vertical position: pod sits ON TOP of the wing (wing top = pod bottom)",
          (230, -2), (-280, 420),
-         "Is the pod on top of the wing like this? (build sheet had the wing on top of the pod)",
-         "E", value="pod on top of wing?")
+         "pod sits on top of the wing (confirmed by Anton)",
+         "A", value="pod on top")
     # engine / prop
-    dim(ax, "S22", v, "Prop disc ahead of firewall", (mm(PROP_Y), -235), (0, -235), 0.001, "E")
+    dim(ax, "S22", v, "Prop disc ahead of firewall", (mm(PROP_Y), mm(GROUND_Z) - 45), (0, mm(GROUND_Z) - 45), 0.001, "A")
     line(ax, (40, 0), (40, tz), lw=0.5, color=COL["M"])
     ax.text(48, tz / 2, "S23  60", fontsize=7, color=COL["M"], va="center")
     DIMS.append(("S23", v, "Thrust line above pod bottom", "60", "M"))
     dim(ax, "S24", v, "Prop diameter (SAIL 18x10)", (mm(PROP_Y), tz - mm(PROP_R)),
         (mm(PROP_Y), tz + mm(PROP_R)), 60, "K")
-    note(ax, "S25", v, "Muffler top above pod bottom", (-25, tz + 200), (-260, 330),
-         "muffler top 260", "E", value="260")
+    note(ax, "S25", v, "Muffler top above pod bottom", (-25, mm(MUFFLER_TOP_Z)), (-260, 330),
+         f"muffler top {mm(MUFFLER_TOP_Z):.0f}", "A", value=f"{mm(MUFFLER_TOP_Z):.0f}")
     # gear
-    dim(ax, "S26", v, "Main gear (wheel axle) aft of firewall", (0, gz), (mm(GEAR_Y), gz), -18, "E")
-    dim(ax, "S27", v, "Pod bottom height above ground (level attitude)", (mm(GEAR_Y) + 70, gz),
-        (mm(GEAR_Y) + 70, 0), -0.001, "E")
-    note(ax, "S28", v, "Main wheel diameter", (mm(GEAR_Y) + 30, AXLE_Z - 30), (230, -300),
-         "wheel dia 95", "E", value="95")
+    dim(ax, "S26", v, "Main gear (wheel axle) aft of firewall", (0, gz), (mm(GEAR_Y) + 0.001, gz), -18, "A", text="0 (axle at firewall)")
+    dim(ax, "S27", v, "Pod bottom height above ground (level attitude)", (mm(GEAR_Y) + 90, gz),
+        (mm(GEAR_Y) + 90, 0), -0.001, "A")
+    note(ax, "S28", v, "Main wheel diameter", (mm(GEAR_Y) + 30, AXLE_Z - 30), (230, -330),
+         f"wheel dia {mm(WHEEL_D):.0f}", "A", value=f"{mm(WHEEL_D):.0f}")
 
 
 def draw_top(ax):
@@ -392,7 +409,7 @@ def draw_top(ax):
           (mm(STAB_SEMI), mm(ELEV_HINGE_Y)), (-mm(STAB_SEMI), mm(ELEV_HINGE_Y))]
     poly(ax, [(x, Y(y)) for x, y in so], fill="#d9d9d9")
     rect(ax, -mm(STAB_SEMI), Y(mm(ELEV_HINGE_Y)), mm(STAB_SEMI), Y(mm(STAB_TE_Y)), fill="#bdbdbd")
-    rect(ax, -3, Y(mm(FIN_LE_Y)), 3, Y(mm(STAB_TE_Y)), fill="#333", z=4)
+    rect(ax, -3, Y(mm(FIN_LE_Y)), 3, Y(mm(FIN_TE_Y)), fill="#333", z=4)
     # engine, prop
     rect(ax, -35, Y(-110), 35, Y(-40), fill="#dcdcdc")
     ax.add_patch(Circle((0, Y(-80)), 40, fc="#cfcfcf", ec=LINE, lw=0.6, zorder=3))
@@ -402,11 +419,11 @@ def draw_top(ax):
     poly(ax, [(-pr, Y(mm(PROP_Y)) + 8), (pr, Y(mm(PROP_Y)) + 8), (pr, Y(mm(PROP_Y)) - 8),
               (-pr, Y(mm(PROP_Y)) - 8)], fill="#d8b48a", lw=0.6)
     # gear
-    rect(ax, -mm(GEAR_HALF_TRACK), Y(mm(GEAR_Y) - 15), mm(GEAR_HALF_TRACK), Y(mm(GEAR_Y) + 15),
+    rect(ax, -mm(GEAR_HALF_TRACK), Y(mm(GEAR_Y - GEAR_BOW_W / 2)), mm(GEAR_HALF_TRACK), Y(mm(GEAR_Y + GEAR_BOW_W / 2)),
          fill="#333", z=1)
     for sgn in (1, -1):
-        rect(ax, sgn * WHEEL_X - 15, Y(mm(GEAR_Y) - 47.5), sgn * WHEEL_X + 15,
-             Y(mm(GEAR_Y) + 47.5), fill="#222")
+        rect(ax, sgn * WHEEL_X - 15, Y(mm(GEAR_Y - WHEEL_D / 2)), sgn * WHEEL_X + 15,
+             Y(mm(GEAR_Y + WHEEL_D / 2)), fill="#222")
     cg_mark(ax, 0, Y(300), r=16)
 
 
@@ -418,7 +435,7 @@ def top_dims(ax):
     dim(ax, "T2", v, "Kink (end of flat panel / start of tip panel) from centreline",
         (0, le), (mm(KINK_X), le), 75, "K")
     dim(ax, "T3", v, "Tip panel projected length", (mm(KINK_X), le), (TIP_X, le), 75, "K")
-    dim(ax, "T4", v, "Wing chord (no flap)", (-TIP_X, le), (-TIP_X, te), 40, "K")
+    dim(ax, "T4", v, "Wing chord (no flap)", (-TIP_X, le), (-TIP_X, te), 40, "A")
     s_te = Y(TE_Y + mm(SURF_CHORD))
     for ident, name, (a, b), o in (("T5", "Flap", FLAP_SPAN, 40), ("T6", "Aileron", AIL_SPAN, 110)):
         dim(ax, ident + "a", v, f"{name} inboard end from centreline", (0, s_te), (mm(a), s_te),
@@ -427,24 +444,24 @@ def top_dims(ax):
             -(o + 35), "K")
     dim(ax, "T7", v, "Flap / aileron chord", (-mm(AIL_SPAN[1]), te), (-mm(AIL_SPAN[1]), s_te),
         -40, "K")
-    dim(ax, "T8", v, "Pod width", (-mm(POD_W) / 2, Y(0)), (mm(POD_W) / 2, Y(0)), 270, "M")
+    dim(ax, "T8", v, "Pod width", (-mm(POD_W) / 2, Y(0)), (mm(POD_W) / 2, Y(0)), 270, "A")
     dim(ax, "T9", v, "Main wheel track (wheel centres)", (-WHEEL_X, Y(mm(GEAR_Y))),
-        (WHEEL_X, Y(mm(GEAR_Y))), 210, "E", tpos=0.15)
+        (WHEEL_X, Y(mm(GEAR_Y))), 210, "A", tpos=0.15)
     # tail
     dim(ax, "T10", v, "Tailplane span", (-mm(STAB_SEMI), Y(mm(STAB_TE_Y))),
         (mm(STAB_SEMI), Y(mm(STAB_TE_Y))), -60, "M")
     dim(ax, "T11", v, "Tailplane straight-LE centre section width",
-        (-mm(STAB_STRAIGHT), Y(mm(STAB_LE_Y))), (mm(STAB_STRAIGHT), Y(mm(STAB_LE_Y))), 30, "M")
+        (-mm(STAB_STRAIGHT), Y(mm(STAB_LE_Y))), (mm(STAB_STRAIGHT), Y(mm(STAB_LE_Y))), 30, "A")
     dim(ax, "T12", v, "Tailplane tip chord (incl. elevator)",
-        (mm(STAB_SEMI), Y(mm(STAB_TE_Y - STAB_TIP_C))), (mm(STAB_SEMI), Y(mm(STAB_TE_Y))), 40, "M")
+        (mm(STAB_SEMI), Y(mm(STAB_TE_Y - STAB_TIP_C))), (mm(STAB_SEMI), Y(mm(STAB_TE_Y))), 40, "A")
     dim(ax, "T13", v, "Tailplane root chord (incl. elevator)",
         (-mm(STAB_SEMI), Y(mm(STAB_LE_Y))), (-mm(STAB_SEMI), Y(mm(STAB_TE_Y))), -40, "K")
     dim(ax, "T14", v, "Elevator chord (full span)", (mm(STAB_SEMI), Y(mm(ELEV_HINGE_Y))),
-        (mm(STAB_SEMI), Y(mm(STAB_TE_Y))), 85, "M")
-    note(ax, "T15", v, "Pod tail cone shape (plan): tapers to boom over last 280 mm",
-         (-40, Y(650)), (-600, Y(850)), "tail cone tapers over last ~280", "E", value="~280 taper", ha="right")
+        (mm(STAB_SEMI), Y(mm(STAB_TE_Y))), 85, "A")
+    note(ax, "T15", v, "Pod tail cone shape (plan): tapers to the boom over the last ~200 mm",
+         (-30, Y(640)), (-600, Y(850)), "tail cone tapers over last ~200", "A", value="~200 taper", ha="right")
     note(ax, "T16", v, "Avionics lid / GPS position", (-40, Y(300)), (-600, Y(700)),
-         "GPS puck on lid (position approx.)", "E", value="approx.", ha="right")
+         "GPS puck on lid (position approx., not yet measured)", "E", value="approx.", ha="right")
 
 
 def draw_front(ax):
@@ -470,7 +487,7 @@ def draw_front(ax):
     rect(ax, -40, tz + 55, 40, tz + 133, fill="#cfcfcf", z=4)
     rect(ax, -37.5, tz + 133, 37.5, tz + 151, fill="#dcdcdc", z=4)
     for x in (-22, 22):
-        rect(ax, x - 13.5, tz + 151, x + 13.5, tz + 200, fill="white", z=4)
+        rect(ax, x - 13.5, tz + 151, x + 13.5, mm(MUFFLER_TOP_Z), fill="white", z=4)
     ax.add_patch(Circle((0, tz), mm(PROP_R), fill=False, ec="#8a6a44", lw=0.6, ls="--", zorder=5))
     ax.add_patch(Circle((0, tz), 22, fc="#222", ec=LINE, lw=0.6, zorder=6))
     # gear bow and wheels
@@ -478,9 +495,9 @@ def draw_front(ax):
     for i in range(41):
         a = math.pi * i / 40
         pts.append((-mm(GEAR_HALF_TRACK) * math.cos(a), AXLE_Z + (0 - AXLE_Z) * math.sin(a) ** 0.6))
-    ax.plot([p[0] for p in pts], [p[1] for p in pts], color="#222", lw=2.0, zorder=4)
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], color="#222", lw=2.6, zorder=4)
     for sgn in (1, -1):
-        rect(ax, sgn * WHEEL_X - 15, AXLE_Z - 47.5, sgn * WHEEL_X + 15, AXLE_Z + 47.5,
+        rect(ax, sgn * WHEEL_X - 15, AXLE_Z - mm(WHEEL_D) / 2, sgn * WHEEL_X + 15, AXLE_Z + mm(WHEEL_D) / 2,
              fill="#222", z=4)
 
 
@@ -500,7 +517,7 @@ def front_dims(ax):
         (X(TIP_X), tipz + 50), -60, "K", text=f"{mm(TIP_LEN):.0f} along panel")
     dim(ax, "F4", v, "Wingspan (projected)", (X(TIP_X), tipz), (X(-TIP_X), tipz), 260, "K", tpos=0.25)
     # pod and engine
-    dim(ax, "F5", v, "Pod width", (-mm(POD_W) / 2, mm(POD_H)), (mm(POD_W) / 2, mm(POD_H)), 140, "M")
+    dim(ax, "F5", v, "Pod width", (-mm(POD_W) / 2, mm(POD_H)), (mm(POD_W) / 2, mm(POD_H)), 140, "A")
     dim(ax, "F6", v, "Pod height", (mm(POD_W) / 2, 0), (mm(POD_W) / 2, mm(POD_H)), -60, "M")
     dim(ax, "F7", v, "Prop diameter", (-mm(PROP_R), mm(THRUST_Z)), (mm(PROP_R), mm(THRUST_Z)),
         -260, "K")
@@ -510,13 +527,15 @@ def front_dims(ax):
         -20, "M", tpos=0.2)
     # gear
     dim(ax, "F10", v, "Main wheel track (centres)", (-WHEEL_X, mm(GROUND_Z)), (WHEEL_X, mm(GROUND_Z)),
-        -40, "E")
+        -40, "A")
     dim(ax, "F11", v, "Pod bottom above ground", (WHEEL_X + 150, mm(GROUND_Z)),
-        (WHEEL_X + 150, 0), -60, "E")
+        (WHEEL_X + 150, 0), -60, "A")
     dim(ax, "F12", v, "Prop tip clearance to ground", (-mm(PROP_R) - 60, mm(GROUND_Z)),
-        (-mm(PROP_R) - 60, mm(THRUST_Z - PROP_R)), 0.001, "E")
+        (-mm(PROP_R) - 60, mm(THRUST_Z - PROP_R)), 0.001, "A",
+        text="120 (on ground)", tpos=0.5)
     note(ax, "F13", v, "Gear: single carbon bow, attached to the pod bottom ahead of the wing",
-         (-120, -100), (-900, -250), "carbon bow leg, 30 wide x 6 thick", "E", value="30 x 6", ha="right")
+         (-120, -100), (-900, -250), f"carbon bow leg, {mm(GEAR_BOW_W):.0f} wide x {mm(GEAR_BOW_T):.0f} thick", "A",
+         value=f"{mm(GEAR_BOW_W):.0f} x {mm(GEAR_BOW_T):.0f}", ha="right")
     ax.text(X(TIP_X), -300, "aircraft's RIGHT wing", fontsize=7, ha="left", color="#444")
     ax.text(TIP_X, -300, "LEFT wing", fontsize=7, ha="right", color="#444")
 
@@ -525,31 +544,31 @@ def front_dims(ax):
 # Pages
 # ----------------------------------------------------------------------------
 def page_cover(pdf):
-    fig = new_page("Anton's UAV - airframe drawings for checking",
+    fig = new_page(f"Anton's UAV - airframe drawings, rev {REV}",
                    "Generated from the same numbers as the Blender / X-Plane model "
-                   "(tools/uav_dims.py). Please mark up anything that is wrong.")
+                   "(tools/uav_dims.py), updated to Anton's measurements.")
     if os.path.exists(RENDER):
         img = plt.imread(RENDER)
         ax = fig.add_axes((14 / A3[0], 70 / A3[1], 250 / A3[0], 190 / A3[1]))
         ax.imshow(img)
         ax.axis("off")
     txt = (
-        "How to check\n\n"
+        f"Rev {REV}: Anton's measurements applied\n\n"
         "Pages 2-4: side (1:7.5), top and front (1:10) views on A3\n"
         "(print at 100 %, check the scale bar).\n"
         "Page 5: tail and nose details at 1:5.\n"
-        "Pages 6-7: every dimension in a list, with a column\n"
-        "for the real value.\n\n"
+        "Pages 6-7: every dimension in a list.\n\n"
         "Colour code\n"
-        "  blue  = measured from photos or tape\n"
-        "  green = given or confirmed by Kyle\n"
-        "  red   = estimate - most likely to be wrong\n\n"
-        "Most important to confirm\n"
-        "  S21  is the pod on top of the wing?\n"
-        "  S13  boom height on the pod tail\n"
-        "  S26/S27/T9  main gear position and height\n"
-        "  S22  prop position ahead of the firewall\n"
-        "  T15  tail cone shape\n\n"
+        "  purple = measured by Anton (rev A markup)\n"
+        "  blue   = measured from photos or tape\n"
+        "  green  = given or confirmed by Kyle\n"
+        "  red    = estimate, still to confirm\n\n"
+        "Still open\n"
+        "  T16  GPS puck / avionics lid position\n"
+        "  D5   spar tube position (Anton queried)\n"
+        "  F11  pod height: 275 in the list, 265 on the\n"
+        "       front view (275 used)\n"
+        "  S17/T4  wing chord 355 (list) vs 340 (top view)\n\n"
         "Datum for all stations: the firewall face.\n"
         "Heights: from the pod bottom.\n"
         "Span positions: from the aircraft centreline.\n"
@@ -599,29 +618,29 @@ def page_details(pdf):
     draw_side(ax)
     v = "Detail"
     tz = mm(THRUST_Z)
-    dim(ax, "D1", v, "Crankcase front face ahead of firewall", (-110, tz - 40), (0, tz - 40), -40, "E")
-    dim(ax, "D2", v, "Cylinder centre ahead of firewall", (-80, tz + 160), (0, tz + 160), 50, "E")
+    dim(ax, "D1", v, "Crankcase front face ahead of firewall", (-110, tz - 40), (0, tz - 40), -40, "A")
+    dim(ax, "D2", v, "Cylinder centre ahead of firewall", (-80, tz + 160), (0, tz + 160), 50, "A")
     dim(ax, "D3", v, "Wing LE height (chord line at LE) below pod bottom", (mm(WING_LE_Y) - 20, 0),
-        (mm(WING_LE_Y) - 20, mm(WING_BASE_Z)), 0.001, "E", text=f"{-mm(WING_BASE_Z):.0f}")
+        (mm(WING_LE_Y) - 20, mm(WING_BASE_Z)), 0.001, "A", text=f"{-mm(WING_BASE_Z):.0f}")
     dim(ax, "D4", v, "Firewall to wing LE", (0, 0), (mm(WING_LE_Y), 0), 260, "K")
-    dim(ax, "D5", v, "Wing spar tube from LE (approx.)", (mm(WING_LE_Y), -70),
-        (mm(WING_LE_Y) + 120, -70), -30, "M")
+    dim(ax, "D5", v, "Wing spar tube from LE (approx.; Anton queried)", (mm(WING_LE_Y), -70),
+        (mm(WING_LE_Y) + 120, -70), -30, "E")
     scale_bar(ax, -180, -540, 200, "scale check: 200 mm = 40 mm at 1:5")
     ax2 = scaled_axes(fig, (216, 32, 192, 232), 5, (1700, 310))
     draw_side(ax2)
     dim(ax2, "D6", v, "Fin tip LE aft of fin root LE (sweep)", (mm(FIN_LE_Y), mm(FIN_Z0 + FIN_H) + 30),
-        (mm(STAB_TE_Y - FIN_TIP_C), mm(FIN_Z0 + FIN_H) + 30), 20, "M")
+        (mm(FIN_TE_Y - FIN_TIP_C), mm(FIN_Z0 + FIN_H) + 30), 20, "M")
     dim(ax2, "D7", v, "Fin root LE aft of tailplane LE", (mm(STAB_LE_Y), mm(STAB_Z) - 30),
-        (mm(FIN_LE_Y), mm(STAB_Z) - 30), -30, "E")
-    dim(ax2, "D8", v, "Fin root chord", (mm(FIN_LE_Y), mm(FIN_Z0)), (mm(STAB_TE_Y), mm(FIN_Z0)), 18, "M")
+        (mm(FIN_LE_Y) + 0.001, mm(STAB_Z) - 30), -30, "A", text="0 (fin LE over stab LE)")
+    dim(ax2, "D8", v, "Fin root chord", (mm(FIN_LE_Y), mm(FIN_Z0)), (mm(FIN_TE_Y), mm(FIN_Z0)), 18, "M")
     dim(ax2, "D9", v, "Rudder chord", (mm(RUD_HINGE_Y), mm(FIN_Z0 + FIN_H) - 40),
-        (mm(STAB_TE_Y), mm(FIN_Z0 + FIN_H) - 40), 0.001, "M")
-    dim(ax2, "D10", v, "Fin height", (mm(STAB_TE_Y) + 40, mm(FIN_Z0)),
-        (mm(STAB_TE_Y) + 40, mm(FIN_Z0 + FIN_H)), -20, "M")
-    note(ax2, "D11", v, "Tail mounting: tailplane under the boom, fin on top; rudder TE in line with elevator TE",
-         (mm(STAB_TE_Y), mm(STAB_Z)), (1500, 0), "stab under boom, fin on top?", "E", value="stab under, fin on top?", ha="right")
-    note(ax2, "D12", v, "Tail surface thickness", (1650, mm(STAB_Z)), (1450, 60),
-         "tail plates 6 thick", "E", value="6", ha="right")
+        (mm(FIN_TE_Y), mm(FIN_Z0 + FIN_H) - 40), 0.001, "M")
+    dim(ax2, "D10", v, "Fin height", (mm(FIN_TE_Y) + 40, mm(FIN_Z0)),
+        (mm(FIN_TE_Y) + 40, mm(FIN_Z0 + FIN_H)), -20, "M")
+    note(ax2, "D11", v, "Tail mounting: tailplane under the boom, fin on top",
+         (mm(STAB_TE_Y), mm(STAB_Z)), (1500, -120), "stab under boom, fin on top", "A", value="stab under boom, fin on top", ha="right")
+    note(ax2, "D12", v, "Tail surface thickness", (1650, mm(STAB_Z)), (1450, -70),
+         "tail plates 6 thick", "A", value="6", ha="right")
     pdf.savefig(fig)
     return fig
 
@@ -631,11 +650,11 @@ def page_table(pdf):
     rows = DIMS
     per_page = 44
     for start in range(0, len(rows), per_page):
-        fig = new_page("Dimension list  -  please fill in the last column where it is wrong",
+        fig = new_page(f"Dimension list  -  rev {REV}",
                        "Colour = how sure we are. Values in mm unless marked.")
         y = 262
         hdr = [("ID", 14), ("View", 28), ("What", 48), ("Model value", 230), ("Status", 270),
-               ("Anton's value / comment", 330)]
+               ("Notes", 330)]
         for h, x in hdr:
             fig.text(x / A3[0], y / A3[1], h, fontsize=8, weight="bold")
         y -= 2
@@ -646,6 +665,8 @@ def page_table(pdf):
             for txt, x in ((ident, 14), (view, 28), (desc[:95], 48), (val, 230),
                            (STATUS_TXT[st].split(" (")[0], 270)):
                 fig.text(x / A3[0], y / A3[1], txt, fontsize=7, color=c if x in (14, 230, 270) else LINE)
+            if ident in NOTES:
+                fig.text(330 / A3[0], y / A3[1], NOTES[ident], fontsize=6.5, color="#444")
             fig.add_artist(plt.Line2D([328 / A3[0], 408 / A3[0]], [(y - 1.2) / A3[1]] * 2,
                                       color="#bbb", lw=0.4))
         pdf.savefig(fig)
@@ -659,7 +680,7 @@ def main():
         figs = [page_cover(pdf), page_side(pdf), page_top(pdf), page_front(pdf), page_details(pdf)]
         figs += page_table(pdf)
         d = pdf.infodict()
-        d["Title"] = "Anton's UAV - 3-view for checking"
+        d["Title"] = f"Anton's UAV - 3-view rev {REV}"
     if PNG_DIR:
         os.makedirs(PNG_DIR, exist_ok=True)
         for i, f in enumerate(figs):

@@ -4,6 +4,7 @@ build_blender_model.py (3D model) and make_drawings.py (3-view PDF).
 Units are metres. Station coordinates: origin at the firewall face, on the
 centreline, at the pod bottom; x = right wing, y = distance AFT of the
 firewall, z = up. Source: docs/dimensions.md. ESTIMATE = not measured.
+"Anton" = measured by Anton on the rev A drawings (2026-12-11).
 """
 
 import math
@@ -13,55 +14,61 @@ import math
 # ----------------------------------------------------------------------------
 # Wing
 WING_LE_Y = 0.155          # LE aft of firewall
-WING_CHORD = 0.340
+WING_CHORD = 0.355         # Anton S17 (was 0.340)
 WING_TC = 0.14             # flat-bottom section, ~48 mm thick
 WING_INC = math.radians(1.5)
 KINK_X = 1.420             # inner panel ends, tip panel starts
 TIP_LEN = 0.514            # along the tip panel
 TIP_DIHEDRAL = math.radians(13.5)
-# Pod sits on top of the wing (photos 1147-1161, 1224): wing upper surface
-# meets the pod bottom. Chord line at the LE is set so the wing top ~ Z 0.
-WING_BASE_Z = -0.046
+# Pod sits ON TOP of the wing (Anton S21): wing upper surface meets the pod
+# bottom. Chord line at the LE is 52 mm below the pod bottom (Anton D3).
+WING_BASE_Z = -0.052
 SURF_CHORD = 0.100         # flaps / ailerons hung behind the TE
 SURF_THK = 0.004
 FLAP_SPAN = (0.200, 0.800)
 AIL_SPAN = (0.810, 1.420)
 
 # Pod
-POD_LEN = 0.770
-POD_W = 0.175
+POD_LEN = 0.715            # Anton S2 (was 0.770)
+POD_W = 0.140              # Anton T8 (was 0.175)
 POD_H = 0.220
-POD_CONE_START = 0.490     # last ~0.28 m tapers to the boom
+POD_CONE_START = 0.530     # Anton S3; tail cone ~0.19-0.20 m long (T15)
 
 # Boom and tail
-BOOM_D = 0.020
-BOOM_Z = 0.150             # boom centreline height (ESTIMATE)
+BOOM_D = 0.025             # Anton S14 (was 0.020)
+BOOM_Z = 0.060             # boom centreline above pod bottom, Anton S13 (was 0.150)
 BOOM_END_Y = 1.950
 STAB_LE_Y = 1.570
 STAB_ROOT_C = 0.365
-STAB_TIP_C = 0.200
+STAB_TIP_C = 0.210         # Anton T12 (was 0.200)
 STAB_SEMI = 0.325
-STAB_STRAIGHT = 0.110      # LE straight for the centre 0.11 m each side
-ELEV_C = 0.135
+STAB_STRAIGHT = 0.100      # LE straight for the centre 0.20 m (Anton T11)
+ELEV_C = 0.140             # Anton T14 (was 0.135)
 TAIL_THK = 0.006           # carbon sandwich plates
 FIN_H = 0.410
 FIN_ROOT_C = 0.345
 FIN_TIP_C = 0.200
 RUD_C = 0.135
+FIN_LE_OFF = 0.0           # fin root LE aft of the tailplane LE, Anton D7 (was 0.020)
 
 # Engine and prop (DLE35, SAIL 18x10)
 THRUST_Z = 0.060           # thrust line above pod bottom (photo 1307)
-PROP_Y = -0.160
+PROP_Y = -0.185            # prop disc ahead of firewall, Anton S22 (was -0.160)
 PROP_R = 0.2286            # 18 in diameter
 PROP_PITCH = 0.254         # 10 in
+MUFFLER_TOP_Z = 0.230      # Anton S25 (was 0.260)
 
-# Landing gear (ESTIMATES)
-GEAR_Y = 0.090             # bow leg station
-GEAR_HALF_TRACK = 0.170
-WHEEL_D = 0.095
+# Landing gear (Anton)
+GEAR_Y = 0.000             # axle station = firewall face, S26 (was 0.090)
+WHEEL_D = 0.125            # S28 (was 0.095)
 WHEEL_W = 0.030
-GROUND_Z = -0.240          # ground below pod bottom at the mains
-SKID_Y = 1.900
+WHEEL_TRACK = 0.500        # wheel centres, T9/F10 (was 0.384)
+GEAR_HALF_TRACK = WHEEL_TRACK / 2 - 0.022   # bow end (axle stub 22 mm)
+GEAR_BOW_W, GEAR_BOW_T = 0.040, 0.008       # carbon bow section, F13 (was 30 x 6)
+GROUND_Z = -0.275          # pod bottom 275 above ground, S27/F11 (was 0.240)
+SKID_Y = 1.650             # tail skid station, S15 (was 1.900)
+SKID_LEN = 0.120           # S15 (was ~0.080)
+SKID_RAKE = math.radians(30)  # skid raked aft from vertical (from the photos)
 
 
 # ----------------------------------------------------------------------------
@@ -114,7 +121,7 @@ def pod_sections():
     """Pod cross-sections (station y, width, bottom z, top z): a box to
     POD_CONE_START, then a cone whose bottom rises and sides close in to the
     boom faster than the top comes down."""
-    tip_w, tip_h = 0.034, 0.034
+    tip_w = tip_h = BOOM_D + 0.014
     secs = [(0.0, POD_W, 0.0, POD_H), (POD_CONE_START, POD_W, 0.0, POD_H)]
     for k in (0.35, 0.7, 1.0):
         y = POD_CONE_START + k * (POD_LEN - POD_CONE_START)
@@ -130,5 +137,8 @@ STAB_TE_Y = STAB_LE_Y + STAB_ROOT_C
 ELEV_HINGE_Y = STAB_TE_Y - ELEV_C
 STAB_Z = BOOM_Z - BOOM_D / 2 - TAIL_THK / 2      # plate under the boom
 FIN_Z0 = BOOM_Z + BOOM_D / 2                     # fin root on top of the boom
-FIN_LE_Y = STAB_TE_Y - FIN_ROOT_C
-RUD_HINGE_Y = STAB_TE_Y - RUD_C
+FIN_LE_Y = STAB_LE_Y + FIN_LE_OFF
+FIN_TE_Y = FIN_LE_Y + FIN_ROOT_C                # 20 mm ahead of the elevator TE
+RUD_HINGE_Y = FIN_TE_Y - RUD_C
+SKID_TOP_Z = STAB_Z - TAIL_THK / 2
+SKID_TIP = (SKID_Y + SKID_LEN * math.sin(SKID_RAKE), SKID_TOP_Z - SKID_LEN * math.cos(SKID_RAKE))

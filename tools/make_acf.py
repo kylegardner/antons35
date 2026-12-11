@@ -16,6 +16,9 @@ Coordinates: X-Plane feet. Reference point = firewall face, centreline, pod bott
 """
 import math, os, re, shutil, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uav_dims as D  # shared airframe dimensions (station y aft, z up, metres)
+
 FT = 1 / 0.3048          # metres -> feet
 LB = 2.20462262          # kg -> lb
 
@@ -24,28 +27,32 @@ def m(v):  return v * FT
 # ---------------------------------------------------------------- airframe data (metres / kg)
 MTOW, FUEL = 15.0, 2.2
 EMPTY = MTOW - FUEL                      # 12.8 kg
-CG_Z, CG_Y = 0.300, 0.11
-CG_FWD, CG_AFT = 0.255, 0.300
+CG_Z, CG_Y = 0.300, 0.07                 # CG height ESTIMATE: wing now under the pod
+CG_FWD, CG_AFT = 0.270, 0.300
 
-WING_LE_Z, WING_Y, INCID = 0.155, 0.23, 1.5
-W1_CHORD, W1_SEMI = 0.44, 1.42           # 340 mm wing + 100 mm flap/aileron plates
-W2_CHORD, W2_SEMI, W2_DIHED = 0.34, 0.514, 13.5
+# Pod sits on top of the wing (Anton): the flat-bottom chord line is below the pod bottom.
+WING_LE_Z, WING_Y, INCID = D.WING_LE_Y, D.WING_BASE_Z, math.degrees(D.WING_INC)
+W1_CHORD, W1_SEMI = D.WING_CHORD + D.SURF_CHORD, D.KINK_X   # wing + 100 mm flap/aileron plates
+W2_CHORD, W2_SEMI, W2_DIHED = D.WING_CHORD, D.TIP_LEN, math.degrees(D.TIP_DIHEDRAL)
 W1_ELS = 7                               # 0.203 m elements: flaps = 1..3, ailerons = 4..6
 FLAP_ELS, AIL_ELS = (1, 2, 3), (4, 5, 6)
-SURF_CRAT = 0.10 / W1_CHORD
+SURF_CRAT = D.SURF_CHORD / W1_CHORD
 
-BOOM_Y = 0.17
-HS_LE_Z, HS_ROOT, HS_TIP, HS_SEMI = 1.570, 0.365, 0.200, 0.325
-HS_TIP_LE_OFF = 0.165
-VS_LE_Z, VS_ROOT, VS_TIP, VS_SEMI = 1.585, 0.345, 0.200, 0.410
-VS_TIP_LE_OFF = 0.145
-ELEV_CHORD, RUDD_CHORD = 0.135, 0.135
+BOOM_Y = D.BOOM_Z
+HS_Y = D.STAB_Z                          # stab plate under the boom
+HS_LE_Z, HS_ROOT, HS_TIP, HS_SEMI = D.STAB_LE_Y, D.STAB_ROOT_C, D.STAB_TIP_C, D.STAB_SEMI
+HS_TIP_LE_OFF = D.STAB_TE_Y - D.STAB_TIP_C - D.STAB_LE_Y   # TE straight
+VS_Y = D.FIN_Z0                          # fin on top of the boom
+VS_LE_Z, VS_ROOT, VS_TIP, VS_SEMI = D.FIN_LE_Y, D.FIN_ROOT_C, D.FIN_TIP_C, D.FIN_H
+VS_TIP_LE_OFF = D.FIN_ROOT_C - D.FIN_TIP_C                 # hinge line vertical
+ELEV_CHORD, RUDD_CHORD = D.ELEV_C, D.RUD_C
 
-PROP_Z, PROP_Y, PROP_R = -0.16, 0.06, 0.2286
+PROP_Z, PROP_Y, PROP_R = D.PROP_Y, D.THRUST_Z, D.PROP_R
 ENG_HP, RPM_MAX, RPM_IDLE = 4.1, 8500.0, 1600.0
 
-MAIN_X, MAIN_Z, POD_CLEAR, WHEEL_R = 0.165, 0.00, 0.20, 0.0475
-SKID_Z = 1.90
+MAIN_X, MAIN_Z, POD_CLEAR, WHEEL_R = D.WHEEL_TRACK / 2, D.GEAR_Y, -D.GROUND_Z, D.WHEEL_D / 2
+SKID_Z, SKID_TIP_Z = D.SKID_TIP           # skid tip station and height (raked aft)
+SKID_ROOT_Y = D.SKID_TOP_Z
 AFL_WING = "Clark-Y (good propeller).afl"
 AFL_TAIL = "Flat Plate (very thin).afl"
 
@@ -179,7 +186,7 @@ def build(xp_root, out_dir):
         p = f"_wing/{w}/"
         a.set(p + "_Croot", m(HS_ROOT)); a.set(p + "_Ctip", m(HS_TIP)); a.set(p + "_semilen_SEG", m(HS_SEMI))
         a.set(p + "_sweep_design", hs_sweep); a.set(p + "_dihed_design", 0.0)
-        a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(BOOM_Y)); a.set(p + "_part_z", m(HS_LE_Z + 0.25 * HS_ROOT))
+        a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(HS_Y)); a.set(p + "_part_z", m(HS_LE_Z + 0.25 * HS_ROOT))
         a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
         for n in (1, 2, 3): a.set(p + f"_afl_file_{n}", AFL_TAIL)
     a.set("acf/_elev1_cratR", ELEV_CHORD / HS_ROOT); a.set("acf/_elev1_cratT", ELEV_CHORD / HS_TIP)
@@ -189,7 +196,7 @@ def build(xp_root, out_dir):
     p = "_wing/10/"
     a.set(p + "_Croot", m(VS_ROOT)); a.set(p + "_Ctip", m(VS_TIP)); a.set(p + "_semilen_SEG", m(VS_SEMI))
     a.set(p + "_sweep_design", qc_sweep(VS_ROOT, VS_TIP, VS_SEMI, VS_TIP_LE_OFF)); a.set(p + "_dihed_design", 90.0)
-    a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(BOOM_Y + 0.01)); a.set(p + "_part_z", m(VS_LE_Z + 0.25 * VS_ROOT))
+    a.set(p + "_part_x", 0.0); a.set(p + "_part_y", m(VS_Y)); a.set(p + "_part_z", m(VS_LE_Z + 0.25 * VS_ROOT))
     a.set(p + "_part_specs_invis", 0); a.set(p + "_part_specs_rmod", 0)
     for n in (1, 2, 3): a.set(p + f"_afl_file_{n}", AFL_TAIL)
     a.set("acf/_rudd1_cratR", RUDD_CHORD / VS_ROOT); a.set("acf/_rudd1_cratT", RUDD_CHORD / VS_TIP)
@@ -201,10 +208,14 @@ def build(xp_root, out_dir):
         return [(0, yt), (halfw, yt), (halfw, mid), (halfw, yb), (0, yb), (-0.0, yb), (-halfw, yb), (-halfw, mid), (-halfw, yt), (-0.0, yt)]
     def ring(r, yc):
         return [(r * math.sin(t), yc + r * math.cos(t)) for t in [2 * math.pi * i / 9 for i in range(10)]]
-    pod = [(-0.15, box(0.04, 0.01, 0.13)), (-0.02, box(0.05, 0.0, 0.15)), (0.0, box(0.0875, 0.0, 0.22)),
-           (0.25, box(0.0875, 0.0, 0.22)), (0.49, box(0.0875, 0.0, 0.22)), (0.65, box(0.05, 0.06, 0.20)),
-           (0.77, box(0.0125, BOOM_Y - 0.0125, BOOM_Y + 0.0125)), (0.775, box(0.0125, BOOM_Y - 0.0125, BOOM_Y + 0.0125))]
-    boom = [(0.77, ring(0.01, BOOM_Y)), (0.78, ring(0.01, BOOM_Y)), (1.94, ring(0.01, BOOM_Y)), (1.95, ring(0.01, BOOM_Y))]
+    secs = D.pod_sections()                           # (station, width, bottom, top)
+    pod = [(-0.15, box(0.04, 0.01, 0.13)), (-0.02, box(0.05, 0.0, 0.15))]
+    pod += [(y, box(w / 2, b, t)) for y, w, b, t in secs]
+    pod.insert(3, (0.25, box(D.POD_W / 2, 0.0, D.POD_H)))
+    pod.append((D.POD_LEN + 0.005, pod[-1][1]))
+    br, by = D.BOOM_D / 2, BOOM_Y
+    boom = [(D.POD_LEN, ring(br, by)), (D.POD_LEN + 0.01, ring(br, by)),
+            (D.BOOM_END_Y - 0.01, ring(br, by)), (D.BOOM_END_Y, ring(br, by))]
     for b, stations, cd, rad in ((0, pod, 0.25, 0.15), (21, boom, 0.10, 0.02)):
         p = f"_body/{b}/"
         a.drop(p + "_geo_xyz/")
@@ -232,8 +243,8 @@ def build(xp_root, out_dir):
         a.set(p + "_strut_preload_frc", 0.25 * w); a.set(p + "_strut_max_wgt_frc", 0.9 * w)
         a.set(p + "_strut_preload_def", m(0.005)); a.set(p + "_strut_max_wgt_def", m(0.02)); a.set(p + "_damp", 0.15 * w)
     p = "_gear/2/"
-    tail_leg = BOOM_Y - 0.0
-    a.set(p + "_gear_type", 2); a.set(p + "_gear_x", 0.0); a.set(p + "_gear_y", m(BOOM_Y)); a.set(p + "_gear_z", m(SKID_Z))
+    tail_leg = SKID_ROOT_Y - SKID_TIP_Z - 0.01   # tip of the raked skid (tiny 10 mm "wheel")
+    a.set(p + "_gear_type", 2); a.set(p + "_gear_x", 0.0); a.set(p + "_gear_y", m(SKID_ROOT_Y)); a.set(p + "_gear_z", m(SKID_Z))
     a.set(p + "_leg_len", m(tail_leg)); a.set(p + "_tire_radius", m(0.01)); a.set(p + "_tire_swidth", m(0.01))
     a.set(p + "_gear_brakes", 0); a.set(p + "_steerdeg_lospeed", 0.0); a.set(p + "_steerdeg_hispeed", 0.0)
     a.set(p + "_strut_preload_frc", 0.03 * w); a.set(p + "_strut_max_wgt_frc", 0.2 * w)

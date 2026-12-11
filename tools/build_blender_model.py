@@ -261,15 +261,16 @@ def build():
     v, f = plate(elev_outline, lambda u, vv, w: (u, vv, stab_z + w), TAIL_THK)
     mesh_object("Elevator", v, f, c_ctl, M["surface"], origin=(0, hinge_y, stab_z))
 
-    # --- Fin + rudder (hinge line vertical, TE in line with the elevator) ---
+    # --- Fin + rudder (hinge line vertical, root LE over the stab LE) ------
     fin_z0 = BOOM_Z + BOOM_D / 2
-    fin_le = stab_te - FIN_ROOT_C
-    rud_hinge = stab_te - RUD_C
-    fin_tip_le = stab_te - FIN_TIP_C
+    fin_le = FIN_LE_Y
+    fin_te = FIN_TE_Y
+    rud_hinge = RUD_HINGE_Y
+    fin_tip_le = fin_te - FIN_TIP_C
     fin_outline = [(fin_le, 0), (fin_tip_le, FIN_H), (rud_hinge, FIN_H), (rud_hinge, 0)]
     v, f = plate(fin_outline, lambda u, vv, w: (w, u, fin_z0 + vv), TAIL_THK)
     mesh_object("V_fin", v, f, c_air, M["carbon"])
-    rud_outline = [(rud_hinge, 0), (rud_hinge, FIN_H), (stab_te, FIN_H), (stab_te, 0)]
+    rud_outline = [(rud_hinge, 0), (rud_hinge, FIN_H), (fin_te, FIN_H), (fin_te, 0)]
     v, f = plate(rud_outline, lambda u, vv, w: (w, u, fin_z0 + vv), TAIL_THK)
     mesh_object("Rudder", v, f, c_ctl, M["surface"], origin=(0, rud_hinge, fin_z0))
 
@@ -277,11 +278,12 @@ def build():
     box("Tail_mount", 0, STAB_LE_Y + 0.14, BOOM_Z, 0.03, 0.10, 0.03, c_air, M["black"], 0.003)
 
     # --- Tail skid: short carbon strip under the stab ----------------------
-    skid_top = stab_z - TAIL_THK / 2
+    skid_top = SKID_TOP_Z
+    ty, tz = SKID_TIP
     skid_v = []
     for w in (-0.006, 0.006):
-        skid_v += [(w, SKID_Y - 0.06, skid_top), (w, SKID_Y - 0.02, skid_top),
-                   (w, SKID_Y + 0.02, skid_top - 0.075), (w, SKID_Y - 0.005, skid_top - 0.08)]
+        skid_v += [(w, SKID_Y - 0.02, skid_top), (w, SKID_Y + 0.012, skid_top),
+                   (w, ty + 0.006, tz), (w, ty - 0.014, tz - 0.004)]
     skid_f = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
     mesh_object("Tail_skid", skid_v, skid_f, c_gear, M["carbon"])
 
@@ -301,7 +303,7 @@ def build():
                  0.040, c_eng, M["alu"], segs=24)
     box("Engine_head", 0, cyl_y, THRUST_Z + 0.142, 0.075, 0.07, 0.018, c_eng, M["alu"], 0.006)
     for side, x in (("L", -0.022), ("R", 0.022)):
-        cylinder(f"Muffler_{side}", (x, -0.025, THRUST_Z + 0.06), (x, -0.025, THRUST_Z + 0.20),
+        cylinder(f"Muffler_{side}", (x, -0.025, THRUST_Z + 0.06), (x, -0.025, MUFFLER_TOP_Z),
                  0.0135, c_eng, M["muffler"], segs=20)
     box("Muffler_body", 0, -0.028, THRUST_Z + 0.07, 0.07, 0.035, 0.06, c_eng, M["alu"], 0.006)
     cylinder("Prop_shaft_hub", (0, -0.11, THRUST_Z), (0, PROP_Y + 0.012, THRUST_Z),
@@ -353,8 +355,8 @@ def build():
         x = -GEAR_HALF_TRACK * math.cos(a)
         z = axle_z + (0.0 - axle_z) * math.sin(a) ** 0.6
         bow_pts.append(Vector((x, GEAR_Y, z)))
-    # cross-section: flat carbon strip 30 mm wide x 6 mm
-    sec_w, sec_t = 0.030, 0.006
+    # cross-section: flat carbon strip (Anton F13)
+    sec_w, sec_t = GEAR_BOW_W, GEAR_BOW_T
     rings = []
     for i, p in enumerate(bow_pts):
         t = (bow_pts[min(i + 1, 40)] - bow_pts[max(i - 1, 0)]).normalized()

@@ -20,16 +20,14 @@ Model is in level flight attitude.
 **Moving parts.** Flaps, ailerons, elevator, rudder and propeller are separate objects with their origins on the hinge line / prop axis,
 ready for X-Plane animation when this becomes the visual OBJ8 (needs the XPlane2Blender add-on; the Wavefront `.obj` is not X-Plane's format).
 
-**Assumptions to check** (all constants at the top of the script):
-- The pod sits **on top of** the wing (wing upper surface at the pod bottom), as in photos 1147–1161 and 1224.
-  The build sheet places the wing root at Y = 0.23 (top of the pod); one of them needs correcting.
-- Boom centreline 150 mm above the pod bottom, stab under the boom, fin on top. Estimate.
-- Main gear bow at 90 mm aft of the firewall, wheel centres ±170 mm + 22 mm, 95 mm wheels, ground 240 mm below the pod bottom. Estimates.
-- Engine geometry is a simplified DLE35 (upright cylinder, twin vertical mufflers), thrust line 60 mm above the pod bottom.
-- Airfoil is Clark Y scaled to 14 % with a flat bottom.
+**Geometry status (rev B, 2026-12-11).** Updated to Anton's measurements: the pod sits on top of the wing, boom 25 mm
+at 60 mm above the pod bottom, stab under the boom with the fin root LE over the stab LE, single 40 x 8 mm carbon bow with
+the axles at the firewall station, 125 mm wheels on a 500 mm track, pod bottom 275 mm above the ground, 120 mm tail skid at 1650 mm.
+Still assumed: simplified DLE35 geometry (upright cylinder, twin vertical mufflers), Clark Y airfoil scaled to 14 % with a flat
+bottom, GPS lid position. Open questions are listed at the end of `docs/dimensions.md`.
 
 ## Checking drawing
 
 `docs/antons35-3view.pdf` is a dimensioned 3-view (side 1:7.5, top and front 1:10 on A3, details 1:5) with every dimension numbered
-and listed for markup. It is drawn from the same numbers as the model (`tools/uav_dims.py`). Regenerate with
+and listed (rev B shows Anton's values in purple). It is drawn from the same numbers as the model (`tools/uav_dims.py`). Regenerate with
 `python tools/make_drawings.py` (needs matplotlib).
